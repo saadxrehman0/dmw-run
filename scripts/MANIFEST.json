@@ -1,5 +1,5 @@
 {
- "written": "2026-11-30 05:21 UTC",
+ "written": "2026-11-30 05:27 UTC",
  "files": {
   "scripts/argaam_fetch.py": "16fd047d5d75ee949debdda5d83d053d627e7d1a274ef4b3905381f90f03fa73",
   "scripts/build_cal.py": "c1441a6aefde4ffc70112796751216cf725595940c86f488bfdb947bfefaa8cd",
@@ -17,7 +17,7 @@
   "scripts/dmw_common_ar.py": "d5c64baca8c4361fac58a70ccfcadd0a7a91c1462b1eaec1c74c58a19935b0b0",
   "scripts/dmw_patch.py": "87b8f61557b451ce4e80988e9c27bcb4c65a8a1fb7f7a5992a2d877fc07069f2",
   "scripts/export_measure.py": "d2f961e572e043949ae8676d96139a75567c99df0d7ecee839e99b977c419e9c",
-  "scripts/fill_commentary.py": "f864afe0e1ae0285e4c5f49c096862225158b6e5930d86b1b846fa4e5c77752d",
+  "scripts/fill_commentary.py": "202e5506e662dba49c8351d80828cbaf59bcec8dfcf6c677ad2ff0e37f80987c",
   "scripts/find_inputs.py": "0ede2dc5acff528ec1fb4f81ad3349a13ed5c971c19c1c91c1b95d5eef27458e",
   "scripts/fix_cal_ar_names.py": "e99f80de1a5975d30fedc2582031aadca6fa366567cdf7c2f27b452f4cfcbe8d",
   "scripts/gates.py": "f5f290b93e79cc1eaedd4a583370effd5c3e22809df40c0a5ce7b28e6f22d4f9",
@@ -32,7 +32,7 @@
   "scripts/make_measure_font.py": "36407ab5d8ccc575b789a9e0119a7b16cf0a64a88a42b1a5d804ad5d0c7c04fc",
   "scripts/manifest.py": "57f0f3e6a312d97a104d331a55c5b9dac7b00dd04ff8c0451050491da1bd6e35",
   "scripts/mapcols.py": "b0e8411cf1dd1525278aca9cc42369b4047f83146ca17a27d4ed82e35ccd17c3",
-  "scripts/news_doc.py": "17370cd1e7b9423601de78cf7468853912edfc0842066ab5a88fa937f3d813b2",
+  "scripts/news_doc.py": "91b8056fe248c9121569de148d6917ac00002c34247e0020242a4d2a293ec88b",
   "scripts/news_text.py": "465809839cd43b7ce2f02df05ef41bfec42061fa6aa7d4a17e7a5f51e059ccbc",
   "scripts/pick_card.py": "a8b8802ff192f7bf6faa6ad98ce4115d21c8ee51a639da3fa50fa2cf1f451748",
   "scripts/place_results.py": "a09b083b2eaf4c0d50f2862d8432c9a8ea4520d7ec732c6c93f78d15612f3671",
