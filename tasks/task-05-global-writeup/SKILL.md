@@ -28,7 +28,8 @@ SHARED = `../../shared/` relative to this skill's base directory. Read
    add nothing, and trim only what `global-tasi.md` allows.
 2. Get index levels. Compute every move with `SHARED/scripts/global_calc.py` from the underlying
    figures (prior close from the daily series, never the 1-day chart API), half-up to one decimal.
-   Fill any index the article omits from Yahoo, and refresh the others from the same source.
+   Read every index from `SHARED/scripts/index_quotes.py` (Yahoo, then CNBC, then Google Finance;
+   it logs the source used), not from the figures the article prints.
 3. Write the English: "U.S. stocks ..." then "Asian stocks ... on <day> morning ..." (on Sunday:
    "Asian stocks ... on Friday", no "morning", since Friday's session is closed) with the plain
    verb, "mixed" when indices split, largest move first, ties with "each". Tag `(Reuters)` or
@@ -40,7 +41,7 @@ SHARED = `../../shared/` relative to this skill's base directory. Read
 
 ## If the Reuters Asia story is not up by 8:55
 
-Write the Asia sentence from Yahoo quotes with the plain opener ("Asian stocks rose / fell / were
+Write the Asia sentence from `index_quotes.py` quotes with the plain opener ("Asian stocks rose / fell / were
 mixed on <day> morning") and no narrative clause, and tell the user.
 
 ## Hand-off check

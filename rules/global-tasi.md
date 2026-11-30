@@ -68,9 +68,13 @@ move first. Tag `(Reuters)`, or `(Reuters, Bloomberg)` when the user folds in Bl
 - **Market holidays:** a closed market drops out (China and Hong Kong on 1 Oct; Japan on Sports
   Day, the second Monday of October; Hong Kong on Chung Yeung). Run the line on the indices that
   traded, and note the closure in the source log. Never report a closed market as a move.
-- **Missing index:** if the Reuters story omits one the format needs (often CSI 300), take the
-  latest level from Yahoo (`000300.SS`, `%5EN225`, `%5EHSI`). When one quote is looked up,
-  refresh the others from the same source so the three are consistent, and log the timestamps.
+- **Index moves come from live quotes, not the story (Saad, 30 Nov 2026).** Run
+  `scripts/index_quotes.py` for all six indices. Source chain: Yahoo Finance (primary, chart API
+  daily series), then CNBC (secondary), then Google Finance (tertiary); the output logs which one
+  each figure came from and cross-checks the prior close against the next source. Lift the
+  narrative from the latest Reuters update; the figures it prints are a cross-check only, and the
+  quote wins when they differ. An index is TK only when every source failed (it is listed under
+  "missing"). Log each index's source and quote time.
 - **An index sitting on 0.0% can be swapped for MSCI Asia Pacific** (figure from the article).
 - Ties after rounding: "followed by the Nikkei 225 and CSI 300, which declined 0.1%, each."
 - **Refresh the quotes just before sign-off**; moves of 0.1 to 0.3 points in minutes are common.
