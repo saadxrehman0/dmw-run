@@ -11,7 +11,10 @@ Source chain, tried in this order for each index until one passes the checks:
              close is the last completed session in the daily series (rules/global-tasi.md), not
              the 1-day chart's previous close.
   2. cnbc    CNBC quote service (last and previous-day close).
-  3. google  Google Finance quote page (last price and "Previous close").
+  3. google  Google Finance quote page (the quote's data array).
+  4. eastmoney  Eastmoney quote API, CSI 300 only. CNBC has no CSI 300 (every candidate symbol
+             failed on 30 Nov 2026), so CSI 300 runs Yahoo, Google, Eastmoney: three sources
+             for every index. A source with no symbol for an index is skipped.
 A source passes when it gives a positive last price and prior close, and the quote is not older
 than --max-age-days. With --verify (on by default) the next source that answers is read too, and
 a prior close that differs by more than 0.05% is flagged in "warnings".
@@ -41,14 +44,14 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like
 
 # house name -> block, exchange UTC offset (hours), symbol per source
 INDICES = {
-    "Dow Jones":  {"block": "us",   "utc": -5, "yahoo": "^DJI",      "cnbc": ".DJI",    "google": ".DJI:INDEXDJX"},
-    "S&P 500":    {"block": "us",   "utc": -5, "yahoo": "^GSPC",     "cnbc": ".SPX",    "google": ".INX:INDEXSP"},
-    "Nasdaq":     {"block": "us",   "utc": -5, "yahoo": "^IXIC",     "cnbc": ".IXIC",   "google": ".IXIC:INDEXNASDAQ"},
-    "Nikkei 225": {"block": "asia", "utc": 9,  "yahoo": "^N225",     "cnbc": ".N225",   "google": "NI225:INDEXNIKKEI"},
-    "Hang Seng":  {"block": "asia", "utc": 8,  "yahoo": "^HSI",      "cnbc": ".HSI",    "google": "HSI:INDEXHANGSENG"},
-    "CSI 300":    {"block": "asia", "utc": 8,  "yahoo": "000300.SS", "cnbc": ".CSI300", "google": "000300:SHA"},
+    "Dow Jones":  {"block": "us",   "utc": -5, "yahoo": "^DJI",      "cnbc": ".DJI",    "google": ".DJI:INDEXDJX",       "eastmoney": None},
+    "S&P 500":    {"block": "us",   "utc": -5, "yahoo": "^GSPC",     "cnbc": ".SPX",    "google": ".INX:INDEXSP",        "eastmoney": None},
+    "Nasdaq":     {"block": "us",   "utc": -5, "yahoo": "^IXIC",     "cnbc": ".IXIC",   "google": ".IXIC:INDEXNASDAQ",   "eastmoney": None},
+    "Nikkei 225": {"block": "asia", "utc": 9,  "yahoo": "^N225",     "cnbc": ".N225",   "google": "NI225:INDEXNIKKEI",   "eastmoney": None},
+    "Hang Seng":  {"block": "asia", "utc": 8,  "yahoo": "^HSI",      "cnbc": ".HSI",    "google": "HSI:INDEXHANGSENG",   "eastmoney": None},
+    "CSI 300":    {"block": "asia", "utc": 8,  "yahoo": "000300.SS", "cnbc": None,      "google": "000300:SHA",          "eastmoney": "1.000300"},
 }
-SOURCES = ("yahoo", "cnbc", "google")
+SOURCES = ("yahoo", "cnbc", "google", "eastmoney")
 VERIFY_TOL_PCT = 0.05
 
 
@@ -113,7 +116,15 @@ def parse_yahoo(text):
         if c is not None and datetime.fromtimestamp(t + off, timezone.utc).date() < qday:
             prev = c
     if prev is None:
-        raise SourceError("yahoo: no completed session before the quote date in the daily series")
+        # Some symbols (000300.SS, 30 Nov 2026) return only the current session's bar even for
+        # range=1mo. Then chartPreviousClose is the close just before that one bar, which is the
+        # prior session; only safe when no bar predates the quote date.
+        cpc = num(meta.get("chartPreviousClose"))
+        bars = [t for t, c in zip(ts, closes) if c is not None]
+        if cpc and len(bars) <= 1:
+            prev = cpc
+        else:
+            raise SourceError("yahoo: no completed session before the quote date in the daily series")
     return last, float(prev), int(qt), int(off)
 
 
@@ -135,18 +146,34 @@ def parse_cnbc(text, utc_hours):
     try:
         dt = datetime.strptime(re.sub(r"\.\d+", "", lt), "%Y-%m-%dT%H:%M:%S%z")
     except ValueError:
-        raise SourceError(f"cnbc: unreadable last_time {lt!r}")
+        # US indices after the close carry a bare date ("2026-11-27"): stamp 16:00 exchange time.
+        # The session date is right; the clock time is nominal, not the real last trade.
+        try:
+            d = datetime.strptime(lt, "%Y-%m-%d")
+        except ValueError:
+            raise SourceError(f"cnbc: unreadable last_time {lt!r}")
+        tz = timezone(timedelta(hours=utc_hours))
+        dt = d.replace(hour=16, tzinfo=tz)
     return last, prev, int(dt.timestamp()), int(dt.utcoffset().total_seconds())
 
 
-def parse_google(text, utc_hours):
-    """Google Finance quote page HTML -> (last, prev_close, quote_epoch, utc_offset_seconds)."""
-    m = re.search(r'data-last-price="([\d.]+)"', text)
-    t = re.search(r'data-last-normal-market-timestamp="(\d+)"', text)
-    p = re.search(r'>Previous close<.{0,800}?>\s*([\d,]+\.\d+)\s*<', text, re.S)
-    if not (m and t and p):
-        raise SourceError("google: last price, timestamp or previous close not found on the page")
-    return float(m.group(1)), num(p.group(1)), int(t.group(1)), int(utc_hours * 3600)
+GOOGLE_Q = re.compile(
+    r'\["(?P<sym>[^"]+)","(?P<exch>[^"]+)"\],"[^"]*",\d+,[^,\[]*,'
+    r'\[(?P<last>-?[\d.]+),(?P<chg>-?[\d.]+),(?P<pct>-?[\d.]+)[^\]]*\],[^,]*,(?P<prev>[\d.]+),'
+    r'.{0,120}?\[(?P<ts>\d{9,11})\],"[^"]*",(?P<off>-?\d+)', re.S)
+
+
+def parse_google(text, utc_hours, sym=None):
+    """Google Finance quote page HTML -> (last, prev_close, quote_epoch, utc_offset_seconds).
+    The page carries each quote as a data array in an AF_initDataCallback block (30 Nov 2026):
+    [mid, [SYM, EXCH], name, 1, null, [last, change, pct, ...], null, prev_close, null, null,
+    null, [epoch], tz, utc_offset, ...]. The page also lists related quotes, so match the symbol."""
+    want = tuple(sym.split(":", 1)) if sym else None
+    for m in GOOGLE_Q.finditer(text):
+        if want and (m["sym"], m["exch"]) != want:
+            continue
+        return float(m["last"]), float(m["prev"]), int(m["ts"]), int(m["off"])
+    raise SourceError("google: quote array for the symbol not found on the page")
 
 
 # ---------- fetchers ----------
@@ -164,17 +191,44 @@ def fetch_yahoo(sym, utc_hours):
 
 
 def fetch_cnbc(sym, utc_hours):
-    url = ("https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols="
-           + urllib.parse.quote(sym, safe="") + "&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json")
-    return parse_cnbc(http_get(url), utc_hours)
+    errs = []
+    for s1 in sym.split("|"):  # candidate symbols, first that CNBC recognises
+        url = ("https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols="
+               + urllib.parse.quote(s1, safe="") + "&requestMethod=itv&noform=1&partnerId=2&fund=1&exthrs=1&output=json")
+        try:
+            return parse_cnbc(http_get(url), utc_hours)
+        except SourceError as e:
+            errs.append(f"{s1}: {e}")
+    raise SourceError("; ".join(errs))
 
 
 def fetch_google(sym, utc_hours):
     url = "https://www.google.com/finance/quote/" + urllib.parse.quote(sym, safe=".:") + "?hl=en"
-    return parse_google(http_get(url, accept="text/html"), utc_hours)
+    return parse_google(http_get(url, accept="text/html"), utc_hours, sym)
 
 
-FETCH = {"yahoo": fetch_yahoo, "cnbc": fetch_cnbc, "google": fetch_google}
+def parse_eastmoney(text, utc_hours):
+    """push2 stock/get JSON -> (last, prev_close, quote_epoch, utc_offset_seconds).
+    f43 last and f60 prior close are integers scaled by 10^f59; f86 is the quote time (epoch)."""
+    try:
+        d = json.loads(text).get("data") or {}
+    except ValueError:
+        raise SourceError("eastmoney: not JSON")
+    try:
+        scale = 10 ** int(d.get("f59", 2))
+        last, prev, ts = d["f43"] / scale, d["f60"] / scale, int(d["f86"])
+    except (KeyError, TypeError, ValueError):
+        raise SourceError("eastmoney: no f43/f60/f86 in the reply")
+    return float(last), float(prev), ts, int(utc_hours * 3600)
+
+
+def fetch_eastmoney(sym, utc_hours):
+    url = ("https://push2.eastmoney.com/api/qt/stock/get?secid=" + urllib.parse.quote(sym, safe=".")
+           + "&fields=f43,f59,f60,f86")
+    return parse_eastmoney(http_get(url), utc_hours)
+
+
+FETCH = {"yahoo": fetch_yahoo, "cnbc": fetch_cnbc, "google": fetch_google, "eastmoney": fetch_eastmoney}
 
 
 def r1(x):
@@ -202,6 +256,8 @@ def run(names, sources, verify=True, max_age_days=5, fetch=None, now=None):
         spec = INDICES[name]
         got = None
         for i, src in enumerate(sources):
+            if not spec.get(src):
+                continue
             try:
                 last, prev, qt, off = fetch[src](spec[src], spec["utc"])
                 age = (now - datetime.fromtimestamp(qt, timezone.utc)).total_seconds() / 86400
@@ -222,6 +278,8 @@ def run(names, sources, verify=True, max_age_days=5, fetch=None, now=None):
             continue
         if verify:
             for src in sources[sources.index(got["source"]) + 1:]:
+                if not spec.get(src):
+                    continue
                 try:
                     _, prev2, _, _ = fetch[src](spec[src], spec["utc"])
                 except Exception:

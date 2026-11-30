@@ -28,7 +28,7 @@ SHARED = `../../shared/` relative to this skill's base directory. Read
    add nothing, and trim only what `global-tasi.md` allows.
 2. Get index levels. Compute every move with `SHARED/scripts/global_calc.py` from the underlying
    figures (prior close from the daily series, never the 1-day chart API), half-up to one decimal.
-   Read every index from `SHARED/scripts/index_quotes.py` (Yahoo, then CNBC, then Google Finance;
+   Read every index from `SHARED/scripts/index_quotes.py` (Yahoo, then CNBC, then Google Finance, Eastmoney for CSI 300;
    it logs the source used), not from the figures the article prints.
 3. Write the English: "U.S. stocks ..." then "Asian stocks ... on <day> morning ..." (on Sunday:
    "Asian stocks ... on Friday", no "morning", since Friday's session is closed) with the plain

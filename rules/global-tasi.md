@@ -70,7 +70,7 @@ move first. Tag `(Reuters)`, or `(Reuters, Bloomberg)` when the user folds in Bl
   traded, and note the closure in the source log. Never report a closed market as a move.
 - **Index moves come from live quotes, not the story (Saad, 30 Nov 2026).** Run
   `scripts/index_quotes.py` for all six indices. Source chain: Yahoo Finance (primary, chart API
-  daily series), then CNBC (secondary), then Google Finance (tertiary); the output logs which one
+  daily series), then CNBC (secondary), then Google Finance (tertiary; for CSI 300, which CNBC does not carry, Google then Eastmoney); the output logs which one
   each figure came from and cross-checks the prior close against the next source. Lift the
   narrative from the latest Reuters update; the figures it prints are a cross-check only, and the
   quote wins when they differ. An index is TK only when every source failed (it is listed under

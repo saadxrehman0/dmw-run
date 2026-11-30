@@ -47,11 +47,36 @@ def test_cnbc_parser_reads_commas_and_offset():
     assert qt == ep(2026, 11, 30, 12, 59, HKT) + 58
 
 
-def test_google_parser():
-    html = ('<div data-last-price="25855.2" data-last-normal-market-timestamp="%d">' % ep(2026, 11, 30, 12, 59, HKT)
-            + '<div class="gyFHrc"><span class="mfs7Fc">Previous close</span><div class="x"></div>'
-            + '<div class="P6K39c">25,650.50</div></div>')
-    assert iq.parse_google(html, 8)[:2] == (25855.2, 25650.5)
+def test_google_parser_reads_the_data_array_for_the_right_symbol():
+    # shape seen on the live HSI page, 30 Nov 2026 (a related quote first, then the main one)
+    html = ("AF_initDataCallback({key: 'ds:2', data:[[[\"/m/x\",[\"NI225\",\"INDEXNIKKEI\"],\"Nikkei\",1,null,"
+            "[59834.62,1123.51,1.91,2,2,2],null,58711.11,null,null,null,[1796011000],\"Asia/Tokyo\",32400]],"
+            "[[\"/m/01nj9h\",[\"HSI\",\"INDEXHANGSENG\"],\"Hang Seng Index\",1,null,"
+            "[22870.74,175.9707,0.77538,2,2,2],null,22694.77,null,null,null,[1796011500],\"Asia/Hong_Kong\",28800,"
+            "null]]]});")
+    assert iq.parse_google(html, 8, "HSI:INDEXHANGSENG") == (22870.74, 22694.77, 1796011500, 28800)
+    try:
+        iq.parse_google(html, 8, "000300:SHA")
+        assert False
+    except iq.SourceError:
+        pass
+
+
+def test_yahoo_one_bar_series_uses_chart_previous_close():
+    # 000300.SS on 30 Nov 2026: range=1mo returned only the current session's bar
+    t = json.dumps({"chart": {"error": None, "result": [{
+        "meta": {"regularMarketPrice": 4098.181, "regularMarketTime": 1796009424, "gmtoffset": HKT,
+                 "chartPreviousClose": 4063.064, "previousClose": None},
+        "timestamp": [1796009424], "indicators": {"quote": [{"close": [4098.1806640625]}]}}]}})
+    assert iq.parse_yahoo(t)[:2] == (4098.181, 4063.064)
+
+
+def test_cnbc_bare_date_for_us_after_the_close():
+    t = json.dumps({"FormattedQuoteResult": {"FormattedQuote": [{"symbol": ".DJI", "code": 0,
+        "last": "50,774.94", "previous_day_closing": "50,182.95", "last_time": "2026-11-27"}]}})
+    last, prev, qt, off = iq.parse_cnbc(t, -5)
+    assert (last, prev, off) == (50774.94, 50182.95, -5 * 3600)
+    assert datetime.fromtimestamp(qt + off, timezone.utc).date().isoformat() == "2026-11-27"
 
 
 def fake(results):
@@ -81,8 +106,8 @@ def test_chain_falls_back_and_logs_source():
 
 def test_all_sources_down_is_missing_not_a_number():
     e = iq.SourceError("down")
-    res = iq.run(["CSI 300"], ["yahoo", "cnbc", "google"], now=NOW,
-                 fetch=fake({"yahoo": e, "cnbc": e, "google": RuntimeError("parser")}))
+    res = iq.run(["CSI 300"], list(iq.SOURCES), now=NOW,
+                 fetch=fake({"yahoo": e, "cnbc": e, "google": RuntimeError("parser"), "eastmoney": e}))
     assert res["missing"] == ["CSI 300"] and res["quotes"] == {} and len(res["log"]) == 3
 
 
@@ -110,3 +135,28 @@ def test_us_moves_shape_and_holiday_flag():
 
 def test_half_up_rounding():
     assert iq.r1(0.05) == 0.1 and iq.r1(0.849999) == 0.8 and iq.r1(-0.25) == -0.3
+
+
+def test_eastmoney_parser_scales_by_f59():
+    t = json.dumps({"rc": 0, "data": {"f43": 409818, "f59": 2, "f60": 406306, "f86": 1796009424}})
+    assert iq.parse_eastmoney(t, 8) == (4098.18, 4063.06, 1796009424, HKT)
+
+
+def test_csi300_skips_cnbc_and_has_three_sources():
+    spec = iq.INDICES["CSI 300"]
+    assert [s for s in iq.SOURCES if spec.get(s)] == ["yahoo", "google", "eastmoney"]
+    assert all(len([s for s in iq.SOURCES if v.get(s)]) >= 3 for v in iq.INDICES.values())
+    qt = ep(2026, 11, 30, 12, 0, HKT)
+    calls = []
+    def f(src, r):
+        def g(sym, utc):
+            calls.append(src)
+            if isinstance(r, Exception):
+                raise r
+            return r
+        return g
+    e = iq.SourceError("down")
+    res = iq.run(["CSI 300"], list(iq.SOURCES), now=NOW, fetch={
+        "yahoo": f("yahoo", e), "cnbc": f("cnbc", e), "google": f("google", e),
+        "eastmoney": f("eastmoney", (4098.18, 4063.06, qt, HKT))})
+    assert "cnbc" not in calls and res["quotes"]["CSI 300"]["source"] == "eastmoney"
