@@ -1,5 +1,5 @@
 {
- "written": "2026-11-30 05:18 UTC",
+ "written": "2026-11-30 05:21 UTC",
  "files": {
   "scripts/argaam_fetch.py": "16fd047d5d75ee949debdda5d83d053d627e7d1a274ef4b3905381f90f03fa73",
   "scripts/build_cal.py": "c1441a6aefde4ffc70112796751216cf725595940c86f488bfdb947bfefaa8cd",
@@ -22,6 +22,7 @@
   "scripts/fix_cal_ar_names.py": "e99f80de1a5975d30fedc2582031aadca6fa366567cdf7c2f27b452f4cfcbe8d",
   "scripts/gates.py": "f5f290b93e79cc1eaedd4a583370effd5c3e22809df40c0a5ce7b28e6f22d4f9",
   "scripts/global_calc.py": "8f61e725e24774962ff889434d00b7ff04d3b2bfac918d9411fc9c2aff07821b",
+  "scripts/index_quotes.py": "f073bc744cd779660a5c010f8b11bf49c31a3cbdf6a205807c90563149fdcbac",
   "scripts/insert_ar_news.py": "f520a2a6e0530c5d4c3cbff139b4a8b041734ff203edee206824a2aa3b7be683",
   "scripts/legacy_build_dmw_ar_v1.py": "1fed0161bea079f2eea23aaa91d2c15eb62b15a3defa3f68db752c30c298812b",
   "scripts/legacy_build_dmw_v1.py": "e042a42c9c501aa6130f17b12ed3f171f16bbbfa17df45f99a22196936131c35",
@@ -51,7 +52,7 @@
   "browser/sx_names.js": "f6478c843afbb355b6875e878cc3420dd651fec109093ad4427bfff951aa1fb8",
   "orchestrator/stages.json": "f115b1c9f37888241d53b13afce6ddb4ea801f971cbd510c850682430cae5f4c",
   "orchestrator/prompts/S0.md": "261839c130a0a9dbfff3979bcb9751fae28469c98dcf7767d1975179506c1c73",
-  "orchestrator/prompts/S1.md": "45eebadcf9393447d566a5d8de03bdd04f87add5937b22a8f3412d8a1b7c2aaa",
+  "orchestrator/prompts/S1.md": "7b816eb3111dc87ff66279a8f0f826a5a382017a26b9efd74a67a06fbe2646de",
   "orchestrator/prompts/S2.md": "0476546970f67fe28a917d5c1c301a397fa852d590ff9a360dc95eadb4bfc041",
   "orchestrator/prompts/S3.md": "1a2c3ed91b83209b1102fd9a13fffdede225319b94792b8290ab236de8ab8959",
   "orchestrator/prompts/S4.md": "0e1856c84d90297c1dc50a81c6b500eb134d8ffb88f0a3a92374176f8bdcdac6",
