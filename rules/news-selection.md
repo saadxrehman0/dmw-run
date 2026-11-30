@@ -82,6 +82,12 @@ Draft several, ranked: at least three where the day allows, **never fewer than t
 carries exactly two. Official national data leads: GASTAT, SAMA monthly series, PMI, budget, GDP,
 IMF and World Bank outlooks.
 
+**Ranking (Saad, 30 Nov 2026).** Official macro data (GASTAT, SAMA monthly series, PMI, budget,
+GDP) ranks above authority sector statistics (SCA, CMA, MOMAH bulletins). Within a tier, the more
+recent data period ranks higher: October above September, a month above a quarter, 3Q above 2Q.
+News posted today about September data is still September data (30 Nov 2026: SCA September
+awards were wrongly put at #1, above GASTAT's October exports and SAMA's October bank profits).
+
 Authorities seen in use: GASTAT, SAMA, MOMAH, CST, Monshaat, SCA, NDMC, MISA, HRSD, Mawani, SFDA,
 Insurance Authority, CMA.
 
@@ -140,6 +146,18 @@ completed one.
 
 **Management commentary** (a named executive on the company's own outlook) runs as a normal
 bullet; third-party analyst opinion does not.
+
+## Where each figure comes from (Saad, 30 Nov 2026)
+
+Argaam is wrong quite often; Tadawul rarely. So, for every figure in a bullet:
+1. Take the exact value from the primary source: the Tadawul filing for a company, the issuing
+   authority (SAMA, GASTAT, the ministry) for macro data.
+2. Recompute every derived number in code, every time: % changes, unit conversions, rounding
+   (half-up from the exact value, never from an already rounded one: 30 Nov 2026, Equipment House
+   SAR 190,049,153 is 190.0 mn; the team's 190.1 came from rounding Argaam's 190.05 again). A
+   mismatch with the source's own stated figure is a FLAG in the Doc, not a silent fix.
+3. Argaam only finds the news and helps with wording. Its numbers are used only when no primary
+   source exists, and then the item carries a FLAG saying so.
 
 ## Sources, in sweep order
 

@@ -37,8 +37,8 @@ LEAD = ("Pick by 9:25 AM PKT: set each item to In or Out and change Rank to reor
         "follow these tables; after 9:25 the run goes with its own In items in this order. Edits "
         "you make to any item's text below also win over the run's.")
 INTRO = {"economic": "Economic: the deck runs the top 2; short versions are ready if slide 1 overflows.",
-         "corporate": "Corporate: rank 1 goes on slide 1, the rest on slide 2 in rank order; if slide 2 "
-                      "runs out of room, the lowest ranks are cut first."}
+         "corporate": "Corporate: slide 1 takes items in rank order while they fit, the rest go on slide "
+                      "2; if slide 2 runs out of room, the lowest ranks are cut first."}
 LEFT_INTRO = ("Switch an item to In to bring it back: the run drafts its EN and AR text and adds it "
               "to Corporate at the bottom, or at the rank you type.")
 ARABIC = re.compile(r"[؀-ۿ]")
@@ -268,7 +268,7 @@ def _pick_rows(table, flags):
         rank_s = d.get("rank", "")
         rank = _rank(rank_s, None)
         if rank_s.strip() and rank is None:
-            flags.append(f"{iid}: Rank {rank_s!r} is not a number; it keeps its row position")
+            flags.append(f"{iid}: Rank {rank_s!r} is not a number; it goes last")
         rows.append({"id": iid, "pick": pick == "in", "rank": rank, "pos": pos,
                      "headline": m.group(3) if d.get("item") else d.get("headline", "")})
     return rows
@@ -322,7 +322,7 @@ def parse(md):
 
     news = {"markets": markets, "economic": [], "corporate": []}
     info = {"order": {"economic": [], "corporate": []}, "out": [], "pending": [], "flags": flags,
-            "sources": {}}
+            "sources": {}, "renumber": {}}
     seen = set()
     for sec in SECTIONS:
         pre = PREFIX[sec]
@@ -333,8 +333,15 @@ def parse(md):
             seen.add(r["id"])
             if r["id"] not in bodies:
                 raise DocError(f"{r['id']} is in the Pick table but has no item text in the Doc.")
-        # Rank wins; a blank or bad rank keeps the row's place; ties keep table order.
-        srows.sort(key=lambda r: (r["rank"] if r["rank"] is not None else r["pos"] + 1, r["pos"]))
+        # Rank wins; a blank or bad rank means last (Saad, 30 Nov 2026); ties keep table order.
+        srows.sort(key=lambda r: (r["rank"] is None, r["rank"] if r["rank"] is not None else 0, r["pos"]))
+        ranks = [r["rank"] for r in srows if r["rank"] is not None]
+        if len(ranks) != len(set(ranks)):
+            flags.append(f"{sec.title()}: two rows share a Rank; table order broke the tie")
+        # The Rank column the Doc should show: 1..n in this order (news-doc.md, renumber).
+        info["renumber"][sec] = {r["id"]: i + 1 for i, r in enumerate(srows)}
+        if any(r["rank"] != i + 1 for i, r in enumerate(srows)):
+            flags.append(f"{sec.title()}: Rank column is not 1..n; rewrite it from pick.json renumber")
         for r in srows:
             if not r["pick"]:
                 info["out"].append(r["id"])

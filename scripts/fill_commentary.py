@@ -13,8 +13,9 @@ NEWS.json (written by the run from the edition's Claude Doc; see read_news_doc.p
   slide 1 overflow fallback.
 
 v2 rules (Template v2, approved 25 Nov 2026):
-  - s1.news: Markets (Global then TASI), Economic items, and ONE Corporate bullet (the top-ranked
-    item). On a results day (--results-day) the slide 1 Corporate band becomes the "Results
+  - s1.news: Markets (Global then TASI), Economic items, then Corporate items in rank order for as
+    long as both decks still end above PAGE_BOTTOM (Saad, 30 Nov 2026; this replaces the old
+    one-bullet cap). On a results day (--results-day) the slide 1 Corporate band becomes the "Results
     Announcements" band over the Results table and every Corporate item goes to slide 2.
   - s2.flow: every remaining Corporate item at the top, in rank order; the calendars follow in the
     same table, so they move down with the news. There is no fixed item count (Saad, 26 Nov 2026):
@@ -323,6 +324,18 @@ def main():
     else:
         note("PING", "Slide 1 still ends below the limit with the short Economic texts: "
              + ", ".join(f"{k.upper()} {L[k]['b1']:.2f} in" for k in L))
+
+    # slide 1 takes Corporate items in rank order while BOTH decks still fit (Saad, 30 Nov 2026:
+    # the old one-item cap left a third of slide 1 empty); the rest go to slide 2. Only when the
+    # top item alone already needed the Economic short texts does slide 1 stay at one item.
+    if not a.results_day and not ec_short:
+        while rest:
+            t1, t2 = s1_items + rest[:1], rest[1:]
+            tC = {lang: content_for(lang, news, ec_short, t1, t2) for lang in ("en", "ar")}
+            tL = {lang: plan(decks[lang], lang, tC[lang]) for lang in ("en", "ar")}
+            if not all(tL[lang]["b1"] <= a.limit for lang in tL):
+                break
+            s1_items, rest, C, L = t1, t2, tC, tL
 
     # results day: the most Results rows on slide 1 that fit in BOTH decks, the rest on slide 2
     n1 = 0
