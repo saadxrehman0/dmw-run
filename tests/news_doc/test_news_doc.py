@@ -274,3 +274,15 @@ def test_blank_rank_goes_last():
     md = edit(md, row(md, "C2"), row(md, "C2").replace("| 2 |", "|  |", 1))
     _, info = parse(md)
     assert info["renumber"]["corporate"]["C2"] == len(info["renumber"]["corporate"])
+
+
+def test_check_tickers_against_mapping():
+    # Saad, 30 Nov 2026: tickers are proven from Mapping.xlsx, never typed from the name
+    import check_tickers
+    table = check_tickers.load(os.path.join(HERE, "../../data/Mapping.xlsx"))
+    ok = [("C2", "Professional Medical Expertise Co. (PROMEDEX AB) signed")]
+    bad = [("C2", "Professional Medical Expertise Co. (PROMEDX AB) signed"),
+           ("C3", "Al Yamamah Steel Industries Co. (NIC AB) signed")]
+    assert check_tickers.check(ok, table) == []
+    flags = check_tickers.check(bad, table)
+    assert len(flags) == 2 and "PROMEDX AB is not" in flags[0] and "belongs to" in flags[1]
