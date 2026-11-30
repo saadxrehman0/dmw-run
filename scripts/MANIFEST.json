@@ -1,5 +1,5 @@
 {
- "written": "2026-11-30 05:46 UTC",
+ "written": "2026-11-30 05:52 UTC",
  "files": {
   "scripts/argaam_fetch.py": "16fd047d5d75ee949debdda5d83d053d627e7d1a274ef4b3905381f90f03fa73",
   "scripts/build_cal.py": "c1441a6aefde4ffc70112796751216cf725595940c86f488bfdb947bfefaa8cd",
@@ -14,7 +14,7 @@
   "scripts/check_mapping.py": "bae46b642eb35457cd85f6b2dca24144bc174cf9b6f8f124e0f9760d8cb02a4a",
   "scripts/check_tickers.py": "f8f314d60abadd1735079712b0731121945bba779d8348edf4bc8226f62ceec6",
   "scripts/compare_ar.py": "9d2f6830da202a6af7a7dc7a30f9324cddd2428d85b8713d53e77332562c14e1",
-  "scripts/copy_to_desktop.py": "5e5aaf1974fabc25399f6658e6c67db5b7a926eafa48e3826f816116277e86f0",
+  "scripts/copy_to_desktop.py": "33833f269755f347ecbb5555ba3f3c4f107524d210f053a8bde76be7425b179a",
   "scripts/dmw_common.py": "e1355041a8df867d4795c6d4ee2c3ad97fa786892fbd439efa82785319aa144f",
   "scripts/dmw_common_ar.py": "d5c64baca8c4361fac58a70ccfcadd0a7a91c1462b1eaec1c74c58a19935b0b0",
   "scripts/dmw_patch.py": "87b8f61557b451ce4e80988e9c27bcb4c65a8a1fb7f7a5992a2d877fc07069f2",
@@ -58,7 +58,7 @@
   "orchestrator/prompts/S2.md": "0476546970f67fe28a917d5c1c301a397fa852d590ff9a360dc95eadb4bfc041",
   "orchestrator/prompts/S3.md": "1a2c3ed91b83209b1102fd9a13fffdede225319b94792b8290ab236de8ab8959",
   "orchestrator/prompts/S4.md": "0e1856c84d90297c1dc50a81c6b500eb134d8ffb88f0a3a92374176f8bdcdac6",
-  "orchestrator/prompts/S5.md": "55884833d029faa909af74294b05914729d81483f55bbd1c6af13d07e8d267c1",
+  "orchestrator/prompts/S5.md": "059c98ddcb4d80341caa0372fb1abb41bd5d64303e321bbd46e3588a1a18190d",
   "orchestrator/prompts/S6.md": "d5bbc8406bbb45c37a35d54f64f14412af9ef6e1a0dfee2da75030cc578cb22e",
   "orchestrator/prompts/_common.md": "b8588bc5d2a1a0eae2fe8fd8026d6a0a97c227909ea9570eaaa28c7479de5d9b",
   "orchestrator/prompts/_replay.md": "214aa6e9e96a3d61ada7533ea97dc532eae0acb89724b90f8e5b87efbb0ae973"

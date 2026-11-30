@@ -4,14 +4,18 @@
   python copy_to_desktop.py --folder <final decks folder> --edition 2026-11-30 [--desktop <dir>]
 
 Copies (never moves) "ANB Daily Market Watch - EN/AR" .pptx and .pdf from --folder to the Desktop
-root. Never touches anything else on the Desktop (the Archive folder stays as it is). A file of the
-same name that is byte-identical is left alone; a different one is never overwritten: the copy
-gets the suffix " - YYYYMMDD" (then " (2)", " (3)" ...) and the line says RENAMED.
-Prints one line per file and exits 1 if a final file is missing.
+root, so the Desktop holds only the latest set. First, every older DMW deck or PDF on the Desktop
+(the 4 names, or those names with a suffix) that differs from today's is MOVED into Desktop\Archive
+(Saad, 30 Nov 2026). Nothing is ever deleted or overwritten: a name already taken in Archive gets
+" - YYYYMMDD" (the old file's own date), then " (2)", " (3)" ... A byte-identical file is left alone.
+Nothing else on the Desktop is touched. Prints one line per file; exits 1 if a final file is missing
+(then nothing is archived or copied).
 """
-import argparse, filecmp, os, shutil, sys
+import argparse, filecmp, os, re, shutil, sys
+from datetime import datetime
 
 NAMES = [f"ANB Daily Market Watch - {l}.{x}" for x in ("pptx", "pdf") for l in ("EN", "AR")]
+OLD = re.compile(r"^ANB Daily Market Watch - (EN|AR)( - \d{8})?( \(\d+\))?\.(pptx|pdf)$")
 
 
 def desktop():
@@ -21,6 +25,11 @@ def desktop():
         if ctypes.windll.shell32.SHGetFolderPathW(None, 0x10, None, 0, buf) == 0:  # CSIDL_DESKTOPDIRECTORY
             return buf.value
     return os.path.join(os.path.expanduser("~"), "Desktop")
+
+
+def free(dest, name, stamp):
+    """A path in dest for name that is not taken: name, then name - stamp, then (2), (3) ..."""
+    return target(dest, name, stamp)[0]
 
 
 def target(dest, name, stamp):
@@ -35,19 +44,40 @@ def target(dest, name, stamp):
     return p, "RENAMED"
 
 
+def archive(folder, dest):
+    arch = os.path.join(dest, "Archive")
+    for name in sorted(os.listdir(dest)):
+        p = os.path.join(dest, name)
+        m = OLD.match(name)
+        if not m or not os.path.isfile(p):
+            continue
+        plain = f"ANB Daily Market Watch - {m.group(1)}.{m.group(4)}"
+        if name == plain and filecmp.cmp(os.path.join(folder, plain), p, shallow=False):
+            continue                                   # today's file is already there
+        os.makedirs(arch, exist_ok=True)
+        stamp = datetime.fromtimestamp(os.path.getmtime(p)).strftime("%Y%m%d")
+        to = free(arch, name, stamp)
+        shutil.move(p, to)
+        print(f"archived {p} -> {to}")
+
+
 def run(folder, edition, dest):
-    stamp, missing = edition.replace("-", ""), 0
+    stamp = edition.replace("-", "")
+    missing = [n for n in NAMES if not os.path.isfile(os.path.join(folder, n))]
+    for n in missing:
+        print(f"MISSING {os.path.join(folder, n)}")
+    if missing:
+        return 1
+    archive(folder, dest)
     for name in NAMES:
         src = os.path.join(folder, name)
-        if not os.path.isfile(src):
-            print(f"MISSING {src}"); missing += 1; continue
         same = os.path.join(dest, name)
         if os.path.isfile(same) and filecmp.cmp(src, same, shallow=False):
             print(f"same    {same}"); continue
         p, how = target(dest, name, stamp)
         shutil.copy2(src, p)
         print(f"{how:7} {p}  {os.path.getsize(p):,} bytes")
-    return 1 if missing else 0
+    return 0
 
 
 def main(argv=None):
