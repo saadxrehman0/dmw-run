@@ -139,7 +139,12 @@ def parse_cnbc(text, utc_hours):
         raise SourceError("cnbc: no quote")
     if q.get("code") not in (None, 0, "0"):
         raise SourceError(f"cnbc: code {q.get('code')}")
-    last, prev = num(q.get("last")), num(q.get("previous_day_closing"))
+    last, prev, chg = num(q.get("last")), num(q.get("previous_day_closing")), num(q.get("change"))
+    # Before the next US session CNBC rolls previous_day_closing forward to the last close
+    # (30 Nov 2026: .DJI last 50,774.94 = previous_day_closing, change +591.99), which would read
+    # as a 0.0% move. last - change is the prior close of the session that "last" belongs to.
+    if last and chg is not None:
+        prev = round(last - chg, 4)
     if not last or not prev:
         raise SourceError("cnbc: no last/previous_day_closing")
     lt = q.get("last_time") or ""

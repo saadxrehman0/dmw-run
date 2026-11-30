@@ -160,3 +160,11 @@ def test_csi300_skips_cnbc_and_has_three_sources():
         "yahoo": f("yahoo", e), "cnbc": f("cnbc", e), "google": f("google", e),
         "eastmoney": f("eastmoney", (4098.18, 4063.06, qt, HKT))})
     assert "cnbc" not in calls and res["quotes"]["CSI 300"]["source"] == "eastmoney"
+
+
+def test_cnbc_prior_close_from_change_after_rollover():
+    # 30 Nov 2026 10:20 PKT: CNBC had rolled previous_day_closing to Friday's close
+    t = json.dumps({"FormattedQuoteResult": {"FormattedQuote": [{"symbol": ".DJI", "code": 0,
+        "last": "50,774.94", "previous_day_closing": "50,774.94", "change": "+591.99",
+        "last_time": "2026-11-27"}]}})
+    assert iq.parse_cnbc(t, -5)[:2] == (50774.94, 50182.95)
