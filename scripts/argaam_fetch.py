@@ -12,6 +12,9 @@ JSON only (rules/argaam.md: never pull whole pages into a session).
         every English article published in the window (PKT), found by walking article IDs (they
         rise with time). Used by replays, and by live runs after a long break when page 1 of the
         lists no longer reaches back far enough.
+  python argaam_fetch.py sweep --from-id N [--to-id M] --start "..." --end "..." --skip feed.json --out sweep.json
+        every article ID from N to M not already in --skip, kept by the date on its own page
+        (catches the Economic list and Arabic-only items; "outside" lists the out-of-window ones)
   python argaam_fetch.py text  --ids ID,ID --out text.json
         headline, publish time and body (first --max-body characters) of the given articles
 
@@ -139,6 +142,54 @@ class Argaam:
         self._eval("async () => {" + js + "}")
         return self._eval("cfg => window.argaamNews(cfg)", {"sinceId": since_id, "text": list(text)})
 
+    # ---- ID sweep: every article between two IDs, kept by the date on its own page
+    def sweep(self, lo, hi, start_pkt, end_pkt, skip=(), max_body=1500):
+        """Open every article ID in [lo, hi] not in skip and keep it by the publish time on its
+        own page, never by its ID or a list-page date (30 Nov 2026: Al Rajhi DMTT, ID 1957258,
+        sits among 29 Nov IDs but its page is dated 26/11, so it is out of the window).
+        This catches what the feeds and the main-news list miss: the Economic list
+        (1957249 White Land fees) and Arabic-only articles (1957410 housing bulletin). An ID
+        with no English page is tried once on the Arabic site and comes back with "lang": "ar".
+        Returns the in-window items, plus "outside" (real articles dated outside the window, for
+        the Doc's Left out list with their date, never dropped silently)."""
+        skip = {int(i) for i in skip}
+        ids = [i for i in range(int(lo), int(hi) + 1) if i not in skip]
+        rows = self.articles(ids, max_body) if ids else []
+        missing = [int(r["id"]) for r in rows if r.get("missing")]
+        ar = self.articles_ar(missing, max_body) if missing else []
+        lo_s, hi_s = f"{start_pkt:%Y-%m-%d %H:%M}", f"{end_pkt:%Y-%m-%d %H:%M}"
+        keep, outside = [], []
+        for r in rows + ar:
+            if not r.get("pub_pkt"):
+                continue
+            r.setdefault("url", f"https://www.argaam.com/{'ar' if r.get('lang') == 'ar' else 'en'}"
+                                f"/article/articledetail/id/{r['id']}")
+            (keep if lo_s <= r["pub_pkt"] < hi_s else outside).append(r)
+        unread = [int(r["id"]) for r in rows if r.get("err")]
+        return {"window_pkt": [lo_s, hi_s], "ids": [int(lo), int(hi)], "checked": len(ids),
+                "count": len(keep), "items": sorted(keep, key=lambda r: r["pub_pkt"]),
+                "outside": [{"id": r["id"], "h": r.get("h"), "pub_pkt": r["pub_pkt"], "url": r["url"],
+                             "lang": r.get("lang", "en")} for r in outside],
+                "unread": unread}
+
+    def articles_ar(self, ids, max_body=1500):
+        """The Arabic-site version of articles() for IDs with no English page. UNVERIFIED layout:
+        assumes the Arabic article page uses the same h1, date and body markup as the English
+        one; an Arabic row with no headline is reported, not guessed."""
+        js = PAGE_JS.replace("'/en/article/articledetail/id/'", "'/ar/article/articledetail/id/'")
+        got = self._eval(js, {"ids": [int(i) for i in ids], "maxBody": max_body})
+        out = []
+        for r in got:
+            if r.get("missing") or r.get("err"):
+                continue
+            t = parse_pub(r.get("pub"))
+            if t:
+                r["pub_ast"] = t.strftime("%Y-%m-%d %H:%M")
+                r["pub_pkt"] = (t + PKT_MINUS_AST).strftime("%Y-%m-%d %H:%M")
+            r["lang"] = "ar"
+            out.append(r)
+        return out
+
     # ---- ID walk for a time window
     def _time_at(self, i, step=1, tries=12):
         """Publish time (AST) of the first real article at or after id i (IDs have gaps).
@@ -172,6 +223,19 @@ class Argaam:
         while hi - lo > 15:
             mid = (lo + hi) // 2
             t = self._time_near(mid, floor=lo)
+            if t is None:
+                # A blank probe is most often Argaam throttling the session (30 Nov 2026: the
+                # live range fetch died twice at ID 1957154 and S4 hit the same wall at 10:03).
+                # Retry on a fresh session, then at points a quarter of the way to each edge,
+                # before giving up on the window.
+                print(f"argaam: no readable article near ID {mid}; retrying on a fresh session",
+                      file=sys.stderr)
+                self._open()
+                for alt in (mid, (lo + mid) // 2, (mid + hi) // 2):
+                    t = self._time_near(alt, floor=lo)
+                    if t is not None:
+                        mid = alt
+                        break
             if t is None:
                 raise RuntimeError(f"Argaam: no readable article near ID {mid}; window not found")
             if t < when_ast:
@@ -247,7 +311,10 @@ class Argaam:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=["feed", "range", "text"])
+    ap.add_argument("mode", choices=["feed", "range", "text", "sweep"])
+    ap.add_argument("--from-id", type=int, default=0, help="sweep: first article ID")
+    ap.add_argument("--to-id", type=int, default=0, help="sweep: last article ID (default: the feed's newest)")
+    ap.add_argument("--skip", default="", help="sweep: a JSON (feed, range or text output) whose IDs are already read")
     ap.add_argument("--out", required=True)
     ap.add_argument("--since-id", type=int, default=0)
     ap.add_argument("--text", default="")
@@ -267,6 +334,15 @@ def main(argv=None):
     try:
         if a.mode == "feed":
             out = g.feed(a.since_id, [x for x in a.text.split(",") if x])
+        elif a.mode == "sweep":
+            f = "%Y-%m-%d %H:%M"
+            skip = set()
+            if a.skip and os.path.exists(a.skip):
+                j = json.load(open(a.skip, encoding="utf-8"))
+                for k in ("items", "feed", "listOnly", "skipped"):
+                    skip |= {int(r["id"]) for r in j.get(k, []) if str(r.get("id", "")).isdigit()}
+            out = g.sweep(a.from_id, a.to_id or g.latest_id(), datetime.strptime(a.start, f),
+                          datetime.strptime(a.end, f), skip, a.max_body)
         elif a.mode == "text":
             out = {"items": g.articles([x for x in a.ids.split(",") if x], a.max_body)}
         else:

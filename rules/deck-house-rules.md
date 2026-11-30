@@ -134,7 +134,8 @@ structure (`SHARED/templates/`), so nothing the team moves in one day's deck rea
   Economic calendar (from the Event calendar ink), EN and AR (`CAL_GAP` in `fill_commentary.py`;
   Saad, 25 Nov 2026, from his 24 Nov hand layout of 0.21 to 0.31 in, evened to 0.20).
 - **Slide 1:** Markets text, gap, Economic header, Economic text, gap, Corporate header, Corporate
-  text. Corporate fills down to **10.60 in** (`PAGE_BOTTOM`; the page-number band starts at
+  text. Corporate takes items in rank order while they fit (no one-bullet cap: Saad, 30 Nov 2026,
+  "there is so much whitespace"), then continues on slide 2. It fills down to **10.60 in** (`PAGE_BOTTOM`; the page-number band starts at
   10.66 in). Never run into that band.
 - **Slide 2:** Corporate continued, calendar gap, Event calendar, calendar gap, Economic calendar,
   top-down. Spare space stays at the bottom. Never pin the calendars to the page bottom.

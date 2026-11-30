@@ -33,9 +33,9 @@ RUN = `<runs root>\<YYYY-MM-DD>\` on the runner (practice on Saad's PC:
    first), tell him the run already went ahead and that the pick can still change in the Doc until
    10:00. Update the card so it shows what happened.
 3. **Watch.** If `run_state.json`'s heartbeat is more than 10 minutes old on an edition day
-   between 8:58 and 10:30, or there is no run folder by 9:00, post an alert: the run is down, run
+   between 8:58 and 10:40, or there is no run folder by 9:00, post an alert: the run is down, run
    it by hand (`python scripts\run_edition.py` on the runner).
-4. **Pace.** Check the outbox at 8:58, then every 3 minutes until 10:30 (send_later), and at once
+4. **Pace.** Check the outbox at 8:58, then every 3 minutes until 10:40 (send_later), and at once
    when Saad writes. Stop after the run's `info` message (run ended) has been posted.
 
 ## Set-up in DMW Ops (once)

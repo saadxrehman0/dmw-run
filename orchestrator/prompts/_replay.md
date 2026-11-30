@@ -6,8 +6,8 @@ morning of {EDITION} at this stage's time. Only what was public by then counts:
 - News (S1): items published from 9:00 AM PKT on {PREV_EDITION} (the previous edition) up to
   9:00 AM PKT on {EDITION}. argaam_fetch.py range returns exactly that window; for WebSearch
   results, check each article's own date and time, and leave out any whose time cannot be read.
-- Results and late news (S4): announcements up to 10:10 AM PKT on {EDITION}, in one round.
-- Next edition prep (S6): what was public by 10:20 AM PKT on {EDITION}.
+- Results and late news (S4): announcements up to 10:15 AM PKT on {EDITION}, in one round.
+- Next edition prep (S6): what was public by 10:30 AM PKT on {EDITION}.
 - Never use a later article, a later price or a later announcement, even to check a figure.
   Market figures come only from the data file in {DAY}.
 
