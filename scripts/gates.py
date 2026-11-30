@@ -33,7 +33,7 @@ PKT = timezone(timedelta(hours=5))
 KINDS = {
     "pick":      {"remind": "09:18", "deadline": "09:25", "default": {"choice": "go_proposed"}},
     "conflict":  {"remind": None,    "deadline": None,    "default": None},
-    "late_news": {"remind": None,    "deadline": "10:10", "default": {"choice": "hold"}},
+    "late_news": {"remind": None,    "deadline": "10:15", "default": {"choice": "hold"}},
 }
 PINGS = ("alert", "done", "info")
 

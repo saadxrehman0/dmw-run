@@ -1,5 +1,5 @@
 {
- "written": "2026-11-26 05:57 UTC",
+ "written": "2026-11-30 05:10 UTC",
  "files": {
   "scripts/argaam_fetch.py": "dfdc90370120350834e87d5991b09a34de922f4d0984f880d64907a589d94f02",
   "scripts/build_cal.py": "c1441a6aefde4ffc70112796751216cf725595940c86f488bfdb947bfefaa8cd",
@@ -20,7 +20,7 @@
   "scripts/fill_commentary.py": "f864afe0e1ae0285e4c5f49c096862225158b6e5930d86b1b846fa4e5c77752d",
   "scripts/find_inputs.py": "0ede2dc5acff528ec1fb4f81ad3349a13ed5c971c19c1c91c1b95d5eef27458e",
   "scripts/fix_cal_ar_names.py": "e99f80de1a5975d30fedc2582031aadca6fa366567cdf7c2f27b452f4cfcbe8d",
-  "scripts/gates.py": "d617b94d97fe07c26b8f4da3d4cf69bc16ae58724d7f7df4d1d99561b1b6ba50",
+  "scripts/gates.py": "f5f290b93e79cc1eaedd4a583370effd5c3e22809df40c0a5ce7b28e6f22d4f9",
   "scripts/global_calc.py": "8f61e725e24774962ff889434d00b7ff04d3b2bfac918d9411fc9c2aff07821b",
   "scripts/insert_ar_news.py": "f520a2a6e0530c5d4c3cbff139b4a8b041734ff203edee206824a2aa3b7be683",
   "scripts/legacy_build_dmw_ar_v1.py": "1fed0161bea079f2eea23aaa91d2c15eb62b15a3defa3f68db752c30c298812b",
@@ -49,15 +49,15 @@
   "scripts/export_pdf.ps1": "3879fa1dcc1e8c2a572e5ecda87df3593cb84ace9a2bf0077f40855372352a5f",
   "browser/argaam_news.js": "9d61902c1f2b203fb33357fb251d82e2338d8e706acf5c7a3a6d9fa5bd304ab3",
   "browser/sx_names.js": "f6478c843afbb355b6875e878cc3420dd651fec109093ad4427bfff951aa1fb8",
-  "orchestrator/stages.json": "8965f6296f6cd16b8f1b52e6ecda14a5efc806cee1b3796845246b3a45beeeee",
+  "orchestrator/stages.json": "0241b8e35baac7967b5a6ab482f86d2f23723349f4762cd87a40a3a8d78410c8",
   "orchestrator/prompts/S0.md": "261839c130a0a9dbfff3979bcb9751fae28469c98dcf7767d1975179506c1c73",
   "orchestrator/prompts/S1.md": "084bf1e23013e1c9176ed83f2f0bd301c3a01a00e74fdf9e708fcdbe404fd2a8",
   "orchestrator/prompts/S2.md": "0476546970f67fe28a917d5c1c301a397fa852d590ff9a360dc95eadb4bfc041",
   "orchestrator/prompts/S3.md": "bc697bb1f0ada3fa6d046871de862eeea4d54f07648173669c06fa8393a29aea",
-  "orchestrator/prompts/S4.md": "bedb44e9c26fed84ff78e328eb811609d67e3c27d50b190080d216f9f359b2a3",
-  "orchestrator/prompts/S5.md": "26e1a01d4a80cd7f599c085acf466b5896ddfd860c463ef4762521b26528b126",
-  "orchestrator/prompts/S6.md": "2e9946c346fadc359d047debff57d1c676cee31b9cb3e7e540f3408e49af7024",
+  "orchestrator/prompts/S4.md": "c17ca652c6383e93917c4aa1d2b90914ec83037a4d4fe7da48afa02eed188246",
+  "orchestrator/prompts/S5.md": "e0ee9659ed69aa3f5f08a872412c2fbe86e4b6aa5a47b6d6204fe2db04768138",
+  "orchestrator/prompts/S6.md": "d5bbc8406bbb45c37a35d54f64f14412af9ef6e1a0dfee2da75030cc578cb22e",
   "orchestrator/prompts/_common.md": "b8588bc5d2a1a0eae2fe8fd8026d6a0a97c227909ea9570eaaa28c7479de5d9b",
-  "orchestrator/prompts/_replay.md": "ae5c985df97b910e3cfe18dfd3e5aa859787f968825fc40fd3ae4a415465cece"
+  "orchestrator/prompts/_replay.md": "214aa6e9e96a3d61ada7533ea97dc532eae0acb89724b90f8e5b87efbb0ae973"
  }
 }
