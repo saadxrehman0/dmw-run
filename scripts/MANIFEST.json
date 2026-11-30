@@ -1,5 +1,5 @@
 {
- "written": "2026-11-30 05:39 UTC",
+ "written": "2026-11-30 05:40 UTC",
  "files": {
   "scripts/argaam_fetch.py": "16fd047d5d75ee949debdda5d83d053d627e7d1a274ef4b3905381f90f03fa73",
   "scripts/build_cal.py": "c1441a6aefde4ffc70112796751216cf725595940c86f488bfdb947bfefaa8cd",
@@ -23,7 +23,7 @@
   "scripts/fix_cal_ar_names.py": "e99f80de1a5975d30fedc2582031aadca6fa366567cdf7c2f27b452f4cfcbe8d",
   "scripts/gates.py": "f5f290b93e79cc1eaedd4a583370effd5c3e22809df40c0a5ce7b28e6f22d4f9",
   "scripts/global_calc.py": "8f61e725e24774962ff889434d00b7ff04d3b2bfac918d9411fc9c2aff07821b",
-  "scripts/index_quotes.py": "f073bc744cd779660a5c010f8b11bf49c31a3cbdf6a205807c90563149fdcbac",
+  "scripts/index_quotes.py": "f15f1523df013edf632d0217a56b0a435f3f5da4847613e3971dcd27e5578b8c",
   "scripts/insert_ar_news.py": "f520a2a6e0530c5d4c3cbff139b4a8b041734ff203edee206824a2aa3b7be683",
   "scripts/legacy_build_dmw_ar_v1.py": "1fed0161bea079f2eea23aaa91d2c15eb62b15a3defa3f68db752c30c298812b",
   "scripts/legacy_build_dmw_v1.py": "e042a42c9c501aa6130f17b12ed3f171f16bbbfa17df45f99a22196936131c35",
