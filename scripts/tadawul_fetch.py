@@ -104,6 +104,13 @@ def parse_t(s):
     return datetime.strptime(s, "%d/%m/%Y %H:%M:%S") if s else None
 
 
+# The visible window opens off-screen so it does not cover the desktop (Saad, 30 Nov 2026).
+# Tested on the PC that day: Saudi Exchange answered normally off-screen (and minimized); a
+# minimized window can have its background work slowed, so off-screen it is. DMW_BROWSER_SHOW=1
+# brings the window back on screen for debugging.
+OFFSCREEN = [] if os.environ.get("DMW_BROWSER_SHOW") else ["--window-position=-2400,0"]
+
+
 def default_browser():
     return os.environ.get("DMW_BROWSER") or ("chrome" if sys.platform == "darwin" else "msedge")
 
@@ -114,7 +121,7 @@ class Tadawul:
         self._p = sync_playwright().start()
         # Visible window by default: Akamai turns away headless browsers (25 Nov 2026).
         self.b = self._p.chromium.launch(channel=channel or default_browser(), headless=headless,
-                                         args=["--disable-blink-features=AutomationControlled"])
+                                         args=["--disable-blink-features=AutomationControlled"] + OFFSCREEN)
         self.ctx = self.b.new_context(locale="en-US", viewport={"width": 1280, "height": 900})
         self.pg = self.ctx.new_page()
         self.pg.goto(LIST_PAGE, timeout=120000, wait_until="domcontentloaded")

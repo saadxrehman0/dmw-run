@@ -1,5 +1,5 @@
 {
- "written": "2026-11-30 05:27 UTC",
+ "written": "2026-11-30 05:33 UTC",
  "files": {
   "scripts/argaam_fetch.py": "16fd047d5d75ee949debdda5d83d053d627e7d1a274ef4b3905381f90f03fa73",
   "scripts/build_cal.py": "c1441a6aefde4ffc70112796751216cf725595940c86f488bfdb947bfefaa8cd",
@@ -7,7 +7,7 @@
   "scripts/build_dmw.py": "4d0f993ef6adb4f2a2be9d9ee7c6b9c7df590b3a53e2e796631622705ef90eda",
   "scripts/build_dmw_ar.py": "7e61cc66e37eb94f90f34557d7e39cf076cb52a220d56fe8301743b65b08a013",
   "scripts/build_email_mb.py": "f426a66ec8c1a1a81c216a225f31b8c7288da237e62dddfff399c945b6e8d39c",
-  "scripts/cal_fetch.py": "5024c6c5d26b982f3de57dc163277599d58c93243839b144e70d033aac37f456",
+  "scripts/cal_fetch.py": "5631d74f056a30df9f3e7da0618d8b4d34af20c68783db58e1887f7ffc5b38f9",
   "scripts/check_ar_text.py": "11fa160f44a0588266665bc7a6e4f5c55e202f46c48b16ffce0b951f3dcb00bd",
   "scripts/check_dmu.py": "8fc21b2a0efd7d284f03a36b54f64e35f758005b03a22b5853206ec8803c4c33",
   "scripts/check_final.py": "9fbee146ed9a98f4d1ba0445cc7302b1c3db0a4714bf98188c6da3f68b8cabad",
@@ -43,7 +43,7 @@
   "scripts/run_edition.py": "568b8ebe14affe34c5ff9120eff4d91d578f4b53db00e1e9e67769d730e66f68",
   "scripts/snap_spec.py": "753e3a25d0917a974a00ee505adc44e78f3d84f22d12385fe2b8e926b98030d1",
   "scripts/stub_stage.py": "f911670894b5315e69f01e1f77d19e217c190ff2cb32f41419d99d021658d821",
-  "scripts/tadawul_fetch.py": "9209baff3ca2e8003d72cd6a13cc2ec56042e6b0b9ae5b00e609eaec701621a0",
+  "scripts/tadawul_fetch.py": "78d6d8f7a052ec92456427f6e6911227130a200aecd850044e697b295182c0a8",
   "scripts/triage.py": "7ea46a62147a04c3226cfb3bcc570a7e94619b3eda8a60f5afc5714310c414dd",
   "scripts/write_news_doc.py": "d7574b8672d57f71e473f49ca9f239da693181a7f48027a1fdf93e172ccd5cdf",
   "scripts/export_measure.ps1": "bd9245032f7d37f68e9ba2a9e18234fd44a252d5797ca00755fdcd5af20f40e0",
