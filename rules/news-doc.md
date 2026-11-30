@@ -20,7 +20,11 @@ the automated run: the team that sequenced it has been offboarded.
   5. **Left out**: ID (X1...), Headline, Source, Reason, Pick, Rank. Saad switches a row to In to
      bring it back; the run drafts its EN and AR and adds it as a new E or C item.
 - Item ids never change. Order lives only in Rank: Saad reorders by typing a number (1.5 puts an
-  item between 1 and 2). Ties keep table order.
+  item between 1 and 2). Ties keep table order; a blank Rank means last.
+- **Renumber on every change (Saad, 30 Nov 2026).** Whenever the run adds an item or switches one In
+  at rank N, every item at N or below moves down one, and the run rewrites the Rank column 1, 2, 3...
+  in that order (read_news_doc.py prints the new numbers under "renumber" in pick.json). Move the
+  rows too, so the table reads in deck order. The Doc then always shows the exact deck order.
 - The run's own pick is the Doc as written: Include items In, Maybe items Out.
 
 ## The pick
@@ -32,7 +36,9 @@ the automated run: the team that sequenced it has been offboarded.
   is the run's own Include tier in its proposed order, and the Done ping says the pick was the
   run's (decided 25 Nov 2026).
 - Saad's edits to item text win: the reader takes the text as it stands. Edits up to 10:00 refill
-  the decks.
+  the decks: S4 round 1 exports the Doc again and, if its revision is newer than the one S3 read,
+  re-runs the read and the fill before anything else (30 Nov 2026: a 9:56 re-rank reached the decks
+  only by hand, because no stage read the Doc after S3).
 
 ## Reading the Doc
 

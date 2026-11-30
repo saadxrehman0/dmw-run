@@ -256,3 +256,21 @@ def test_third_economic_include_starts_out():
     rows = [l for l in md.splitlines() if l.startswith("| ") and "E" in l.split("|")[2]]
     picks = [l.split("|")[3].strip() for l in rows[:3]]
     assert picks == ["In", "In", "Out"]
+
+
+def test_rank_edit_gives_renumber_1_to_n():
+    # Saad, 30 Nov 2026: after any add or re-rank the Doc's Rank column is rewritten 1..n
+    md = render(candidates("20261124"), chips=False)
+    md = edit(md, row(md, "C6"), row(md, "C6").replace("| 6 |", "| 1.5 |", 1))
+    _, info = parse(md)
+    ren = info["renumber"]["corporate"]
+    assert [ren[i] for i in ("C1", "C6", "C2")] == [1, 2, 3]
+    assert sorted(ren.values()) == list(range(1, len(ren) + 1))
+    assert any("not 1..n" in f for f in info["flags"])
+
+
+def test_blank_rank_goes_last():
+    md = render(candidates("20261124"), chips=False)
+    md = edit(md, row(md, "C2"), row(md, "C2").replace("| 2 |", "|  |", 1))
+    _, info = parse(md)
+    assert info["renumber"]["corporate"]["C2"] == len(info["renumber"]["corporate"])

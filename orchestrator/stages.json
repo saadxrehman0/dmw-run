@@ -23,7 +23,7 @@
   {"id": "S4", "name": "Results and late news", "start": "10:05", "needs": {"S0": "finished"},
    "repeat": {"at": ["10:05", "10:15"]}, "timeout_min": 9,
    "tools": ["Read", "Write", "Glob", "Grep", "Bash(python *)", "Bash(python3 *)", "Bash(py *)",
-             "WebFetch"]},
+             "WebFetch", "mcp__claude_ai_Claude_Docs"]},
   {"id": "S5", "name": "Finals (checks, PDFs, EMAIL MB, reviewer)", "start": "10:15",
    "needs": {"S3": "done", "S4": "finished"}, "timeout_min": 12, "cutoff": "10:30",
    "tools": ["Read", "Write", "Glob", "Grep", "Bash(python *)", "Bash(python3 *)", "Bash(py *)",

@@ -268,7 +268,7 @@ def _pick_rows(table, flags):
         rank_s = d.get("rank", "")
         rank = _rank(rank_s, None)
         if rank_s.strip() and rank is None:
-            flags.append(f"{iid}: Rank {rank_s!r} is not a number; it keeps its row position")
+            flags.append(f"{iid}: Rank {rank_s!r} is not a number; it goes last")
         rows.append({"id": iid, "pick": pick == "in", "rank": rank, "pos": pos,
                      "headline": m.group(3) if d.get("item") else d.get("headline", "")})
     return rows
@@ -322,7 +322,7 @@ def parse(md):
 
     news = {"markets": markets, "economic": [], "corporate": []}
     info = {"order": {"economic": [], "corporate": []}, "out": [], "pending": [], "flags": flags,
-            "sources": {}}
+            "sources": {}, "renumber": {}}
     seen = set()
     for sec in SECTIONS:
         pre = PREFIX[sec]
@@ -333,8 +333,15 @@ def parse(md):
             seen.add(r["id"])
             if r["id"] not in bodies:
                 raise DocError(f"{r['id']} is in the Pick table but has no item text in the Doc.")
-        # Rank wins; a blank or bad rank keeps the row's place; ties keep table order.
-        srows.sort(key=lambda r: (r["rank"] if r["rank"] is not None else r["pos"] + 1, r["pos"]))
+        # Rank wins; a blank or bad rank means last (Saad, 30 Nov 2026); ties keep table order.
+        srows.sort(key=lambda r: (r["rank"] is None, r["rank"] if r["rank"] is not None else 0, r["pos"]))
+        ranks = [r["rank"] for r in srows if r["rank"] is not None]
+        if len(ranks) != len(set(ranks)):
+            flags.append(f"{sec.title()}: two rows share a Rank; table order broke the tie")
+        # The Rank column the Doc should show: 1..n in this order (news-doc.md, renumber).
+        info["renumber"][sec] = {r["id"]: i + 1 for i, r in enumerate(srows)}
+        if any(r["rank"] != i + 1 for i, r in enumerate(srows)):
+            flags.append(f"{sec.title()}: Rank column is not 1..n; rewrite it from pick.json renumber")
         for r in srows:
             if not r["pick"]:
                 info["out"].append(r["id"])
