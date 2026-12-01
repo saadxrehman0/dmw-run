@@ -33,7 +33,7 @@ Helper agents cannot read project docs (only the main chat has the `Projects` to
 
 Windows are the usual working times, not deadlines. The manager's padded per-task cut-offs were
 dropped on 4 Nov 2026 (user); the hard deadlines are the late-input ones in Task 0 (Asia story
-9:15; data, Technicals and sequence 9:30; Results rows and late Tadawul filings 10:30). Task 0
+9:15, Asia quotes read again about 9:30; data, Technicals and sequence 9:30; Results rows and late Tadawul filings 10:30). Task 0
 shows only the user's tasks for the week.
 
 | # | Task folder | Usual window | Output |

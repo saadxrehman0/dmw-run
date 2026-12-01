@@ -1,5 +1,5 @@
 {
- "written": "2026-11-30 05:52 UTC",
+ "written": "2026-12-01 04:17 UTC",
  "files": {
   "scripts/argaam_fetch.py": "16fd047d5d75ee949debdda5d83d053d627e7d1a274ef4b3905381f90f03fa73",
   "scripts/build_cal.py": "c1441a6aefde4ffc70112796751216cf725595940c86f488bfdb947bfefaa8cd",
@@ -54,9 +54,9 @@
   "browser/sx_names.js": "f6478c843afbb355b6875e878cc3420dd651fec109093ad4427bfff951aa1fb8",
   "orchestrator/stages.json": "f115b1c9f37888241d53b13afce6ddb4ea801f971cbd510c850682430cae5f4c",
   "orchestrator/prompts/S0.md": "261839c130a0a9dbfff3979bcb9751fae28469c98dcf7767d1975179506c1c73",
-  "orchestrator/prompts/S1.md": "d16d5292f45bb3bf90869cb8d13e77201b89b884b0dcd6072aeeca80eed9f541",
+  "orchestrator/prompts/S1.md": "9d674731a2942d689bd49b9823a052bcdbcc584ae7a31d9ae04f497ee0694360",
   "orchestrator/prompts/S2.md": "0476546970f67fe28a917d5c1c301a397fa852d590ff9a360dc95eadb4bfc041",
-  "orchestrator/prompts/S3.md": "1a2c3ed91b83209b1102fd9a13fffdede225319b94792b8290ab236de8ab8959",
+  "orchestrator/prompts/S3.md": "89894fd70a88a8e8e4a2c65e3033adb098d4a98232dd7d9e66023d918a496b6c",
   "orchestrator/prompts/S4.md": "0e1856c84d90297c1dc50a81c6b500eb134d8ffb88f0a3a92374176f8bdcdac6",
   "orchestrator/prompts/S5.md": "059c98ddcb4d80341caa0372fb1abb41bd5d64303e321bbd46e3588a1a18190d",
   "orchestrator/prompts/S6.md": "d5bbc8406bbb45c37a35d54f64f14412af9ef6e1a0dfee2da75030cc578cb22e",
