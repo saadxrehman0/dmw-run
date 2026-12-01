@@ -119,6 +119,7 @@ inside the 9:00 to 10:30 stretch. It costs one browser step and a small diff.
 | Late input | Deadline | Fallback |
 |---|---|---|
 | Reuters Asia story | 9:15 | Asia line from Yahoo quotes with the plain "Asian stocks rose/fell/were mixed on <day> morning" opener |
+| Asia index quotes | about 9:30, just before the deck fill | Read again at fill time (Saad, 1 Dec 2026); keep the earlier figure for any index whose quote fails |
 | Data team files | 9:30 | Tell the user at once; build the moment data lands, then run Task 8's fill straight after (never fill a deck that will be rebuilt) |
 | Technicals | 9:30 | DMW: delete the template's old slides 4-5. DMU: build without `--technicals` (the technical slide stays the previous day's) and say so; paste or rebuild when they arrive. 4 Nov 2026: they landed at 9:30 and a 9:36 save missed them, so Task 7 re-lists the day folder right before saving |
 | Sequence not final (other weeks; on the user's Pasting weeks Claude sets it) | 9:30 | Ask the user to call the sequence final; fill only on their explicit say-so |

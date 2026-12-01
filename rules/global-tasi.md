@@ -12,6 +12,12 @@ The TASI bullet written on the evening of 31 Aug appears in the 1 Sep edition.
 
 ## Global bullet (morning, cut-off 9:15)
 
+Asia index quotes are read again at deck-fill time, about 9:30 (Saad, 1 Dec 2026): Hang Seng and
+CSI 300 are at lunch from 9:00 and 8:30 to 10:00 PKT, so 9:30 gives their final morning figures
+and a fresher Nikkei 225. The Reuters story's 9:15 cut-off is unchanged. A later read (10:05 or
+10:15) is not worth it: Hong Kong and China would be minutes into their afternoon, which breaks
+the "morning" wording, and S5 has little room to refill and recheck both decks.
+
 Source: Reuters. The US close article for the US sentence; that morning's **Asia-session story**
 (not the later London rewrite) for the Asia sentence. Reuters blocks plain fetching: use the
 browser, and if that fails ask the user to paste the article.
