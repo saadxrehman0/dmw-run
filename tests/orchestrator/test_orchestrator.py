@@ -185,6 +185,22 @@ def test_find_inputs_by_contents(tmp_path):
     assert find_inputs.main(["--day", str(tmp_path), "--need", "all"]) == 1
 
 
+@pytest.mark.parametrize("en,ar", [
+    ("Technicals -ENG-20261201.pptx", "Technicals -AR-20261201.pptx"),
+    ("Technicals-ENG- 20261201.pptx", "Technicals-AR- 20261201.pptx"),
+    ("Technicals - ENG - 20261201.pptx", "Technicals - AR- 20261201.pptx"),
+    ("Technicals -EN-20261201.pptx", "technicals -ar-20261201.pptx"),
+])
+def test_find_inputs_technicals_spacing(tmp_path, en, ar):
+    (tmp_path / en).write_text("x")
+    (tmp_path / ar).write_text("x")
+    (tmp_path / "~$Technicals -AR-20261201.pptx").write_text("lock")
+    f = find_inputs.find(str(tmp_path))
+    assert os.path.basename(f["technicals"]["en"]) == en
+    assert os.path.basename(f["technicals"]["ar"]) == ar
+    assert find_inputs.missing(f, "technicals") == []
+
+
 # ---------------------------------------------------------------- replay (build step 5)
 
 def _day(root, ymd, published=True):
