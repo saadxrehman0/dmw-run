@@ -48,3 +48,24 @@ def test_missing_touches_nothing(tmp_path):
     (tmp_path / "s").mkdir(); desk = tmp_path / "d"; mk(desk)
     assert c.run(str(tmp_path / "s"), "2026-11-30", str(desk)) == 1
     assert sorted(os.listdir(desk)) == sorted(c.NAMES)
+
+
+def test_email_copied_and_previous_archived(tmp_path):
+    src, desk = tmp_path / "src", tmp_path / "desk"
+    mk(src); desk.mkdir()
+    (desk / "EMAIL MB 20261130.docx").write_bytes(b"old mail")
+    (desk / "notes.txt").write_text("keep")
+    mail = tmp_path / "EMAIL MB 20261201.docx"; mail.write_bytes(b"mail")
+    assert c.run(str(src), "2026-12-01", str(desk), str(mail)) == 0
+    assert (desk / "EMAIL MB 20261201.docx").read_bytes() == b"mail"
+    assert (desk / "Archive" / "EMAIL MB 20261130.docx").read_bytes() == b"old mail"
+    assert sorted(os.listdir(desk)) == sorted(c.NAMES + ["Archive", "EMAIL MB 20261201.docx", "notes.txt"])
+    assert c.run(str(src), "2026-12-01", str(desk), str(mail)) == 0   # identical: left alone
+    assert os.listdir(desk / "Archive") == ["EMAIL MB 20261130.docx"]
+
+
+def test_missing_email_still_copies_decks(tmp_path):
+    src, desk = tmp_path / "src", tmp_path / "desk"
+    mk(src); desk.mkdir()
+    assert c.run(str(src), "2026-12-01", str(desk), str(tmp_path / "EMAIL MB 20261201.docx")) == 1
+    assert sorted(os.listdir(desk)) == sorted(c.NAMES)
