@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy the edition's final decks and PDFs to Saad's Desktop root (Saad, 30 Nov 2026).
+r"""Copy the edition's final decks and PDFs to Saad's Desktop root (Saad, 30 Nov 2026).
 
   python copy_to_desktop.py --folder <final decks folder> --edition 2026-11-30 [--email <EMAIL MB docx>] [--desktop <dir>]
 
