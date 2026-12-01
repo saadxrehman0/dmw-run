@@ -10,13 +10,16 @@ Exit 0 when everything --need asks for is there, 1 when something is missing (th
   `DMW - *.xlsx` other than `DMW - Results.xlsx` and anything with "format" in its name, whose
   sheets include Face, PPT-ENG and PPT-AR. Two matches: the newest wins and `note` says so.
 - Graphs: `DMW Graphs - EN.pptx` and `DMW Graphs - AR.pptx`.
-- Technicals: `Technicals -ENG-*.pptx` and `Technicals -AR-*.pptx` (with or without the space).
+- Technicals: `Technicals -ENG-*.pptx` and `Technicals -AR-*.pptx`, any spacing around either dash
+  ("Technicals - AR- 20261201.pptx"), EN or ENG.
 Lock files (`~$...`) and Drive temp files are skipped.
 """
 import argparse, glob, json, os, sys, zipfile
 import re
 
 SHEETS = {"Face", "PPT-ENG", "PPT-AR"}
+TECH_EN = re.compile(r"^Technicals\s*-\s*ENG?\s*-.*\.pptx$", re.I)
+TECH_AR = re.compile(r"^Technicals\s*-\s*AR\s*-.*\.pptx$", re.I)
 
 
 def sheet_names(path):
@@ -48,9 +51,11 @@ def find(day):
         g = _files(day, f"DMW Graphs - {lang}.pptx")
         if g:
             out["graphs"][lang.lower()] = g[0]
-    for lang, tag in (("en", "ENG"), ("ar", "AR")):
-        # the space before the dash is not always there ("Technicals-AR- 20261125.pptx", 25 Nov 2026)
-        t = sorted(set(_files(day, f"Technicals -{tag}-*.pptx") + _files(day, f"Technicals-{tag}-*.pptx")),
+    # The team spaces the dashes differently from day to day: "Technicals -ENG-", "Technicals-AR- "
+    # (25 Nov 2026), "Technicals - AR- " (1 Dec 2026). Match any spacing around either dash, and EN or ENG.
+    tech = {"en": TECH_EN, "ar": TECH_AR}
+    for lang, rx in tech.items():
+        t = sorted((p for p in _files(day, "*.pptx") if rx.match(os.path.basename(p))),
                    key=os.path.getmtime, reverse=True)
         if t:
             out["technicals"][lang] = t[0]
