@@ -6,6 +6,7 @@
   "Core PCE Price Index (YoY)": {"en": "US Core PCE Price Index (YoY)", "ar": "الولايات المتحدة – مؤشر أسعار نفقات الاستهلاك الشخصي الأساسي (على أساس سنوي)"},
   "GDP (QoQ)": {"en": "US GDP (QoQ)", "ar": "الولايات المتحدة – الناتج المحلي الإجمالي (على أساس ربعي)"},
   "Durable Goods Orders (MoM)": {"en": "US Durable Goods Orders (MoM)", "ar": "الولايات المتحدة – طلبيات السلع المعمرة (على أساس شهري)"},
+  "ADP Nonfarm Employment Change": {"en": "US ADP Nonfarm Employment Change", "ar": "الولايات المتحدة – التغير في التوظيف بالقطاع الخاص غير الزراعي لـ إيه دي بي"},
   "New Home Sales": {"en": "US New Home Sales", "ar": "الولايات المتحدة – مبيعات المنازل الجديدة"},
   "Existing Home Sales": {"en": "US Existing Home Sales", "ar": "الولايات المتحدة – مبيعات المنازل القائمة"},
   "Crude Oil Inventories": {"en": "US Weekly EIA Report on Crude Oil Inventories", "ar": "الولايات المتحدة – مخزونات النفط الخام الصادرة عن إدارة معلومات الطاقة (EIA) (أسبوعي)", "nofig": true},
