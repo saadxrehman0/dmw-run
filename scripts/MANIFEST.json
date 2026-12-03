@@ -1,5 +1,5 @@
 {
- "written": "2026-12-03 05:47 UTC",
+ "written": "2026-12-03 06:52 UTC",
  "files": {
   "scripts/argaam_fetch.py": "16fd047d5d75ee949debdda5d83d053d627e7d1a274ef4b3905381f90f03fa73",
   "scripts/build_cal.py": "c1441a6aefde4ffc70112796751216cf725595940c86f488bfdb947bfefaa8cd",
@@ -11,6 +11,7 @@
   "scripts/check_ar_text.py": "11fa160f44a0588266665bc7a6e4f5c55e202f46c48b16ffce0b951f3dcb00bd",
   "scripts/check_dmu.py": "8fc21b2a0efd7d284f03a36b54f64e35f758005b03a22b5853206ec8803c4c33",
   "scripts/check_final.py": "9fbee146ed9a98f4d1ba0445cc7302b1c3db0a4714bf98188c6da3f68b8cabad",
+  "scripts/check_lede.py": "bca9af57e52da7510095b3bb0cddc49b9d61cf9a6cd71b18ae8bdb7e9d990739",
   "scripts/check_mapping.py": "bae46b642eb35457cd85f6b2dca24144bc174cf9b6f8f124e0f9760d8cb02a4a",
   "scripts/check_tickers.py": "f8f314d60abadd1735079712b0731121945bba779d8348edf4bc8226f62ceec6",
   "scripts/compare_ar.py": "9d2f6830da202a6af7a7dc7a30f9324cddd2428d85b8713d53e77332562c14e1",
@@ -54,10 +55,10 @@
   "browser/sx_names.js": "f6478c843afbb355b6875e878cc3420dd651fec109093ad4427bfff951aa1fb8",
   "orchestrator/stages.json": "8161793d3f1dce1c271e4a064b579ffaaff58efbfc69e9e0212c2ae9e6b8d8a7",
   "orchestrator/prompts/S0.md": "2b6ef1e37cdb5aa7d30ad26699a56e69cb81f6b7fc0ac6f8850e5433ab9c8fcd",
-  "orchestrator/prompts/S1.md": "920895254b942ba78cc6f4586ee4056f4bf8b1778ffd9e0782dfa608cc90b0a7",
+  "orchestrator/prompts/S1.md": "66efa9ba6bbf31ecd00ce51d4f11770584ca8ef5c4bab7f72d970186d375a30a",
   "orchestrator/prompts/S2.md": "5178f5f138a74286ab76df92ff1d4ad3bc34b2b23cca242160f7acbb86cfbd2e",
   "orchestrator/prompts/S2T.md": "a9b3c8e62c9d555d9d0443dcb944d3084d3d48b7751436a5f4c6bcdf182db2df",
-  "orchestrator/prompts/S3.md": "0d7883bc50c44930d00c77d4a8e13303935cc13d01e208b94f95c23674736a2a",
+  "orchestrator/prompts/S3.md": "9e0b4f575e680f42f7dec70996eed0aa0bd63215ee323eed96f209129367b504",
   "orchestrator/prompts/S4.md": "0e1856c84d90297c1dc50a81c6b500eb134d8ffb88f0a3a92374176f8bdcdac6",
   "orchestrator/prompts/S5.md": "4e51b613b51544ab163fa8820ec086bb367f3b64fab838d8947e4a5414e64913",
   "orchestrator/prompts/S6.md": "d5bbc8406bbb45c37a35d54f64f14412af9ef6e1a0dfee2da75030cc578cb22e",
