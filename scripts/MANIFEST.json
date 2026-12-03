@@ -1,5 +1,5 @@
 {
- "written": "2026-12-03 06:36 UTC",
+ "written": "2026-12-03 06:37 UTC",
  "files": {
   "scripts/argaam_fetch.py": "16fd047d5d75ee949debdda5d83d053d627e7d1a274ef4b3905381f90f03fa73",
   "scripts/build_cal.py": "c1441a6aefde4ffc70112796751216cf725595940c86f488bfdb947bfefaa8cd",
@@ -54,10 +54,10 @@
   "browser/sx_names.js": "f6478c843afbb355b6875e878cc3420dd651fec109093ad4427bfff951aa1fb8",
   "orchestrator/stages.json": "8161793d3f1dce1c271e4a064b579ffaaff58efbfc69e9e0212c2ae9e6b8d8a7",
   "orchestrator/prompts/S0.md": "2b6ef1e37cdb5aa7d30ad26699a56e69cb81f6b7fc0ac6f8850e5433ab9c8fcd",
-  "orchestrator/prompts/S1.md": "b060748dde7e59ae8639129b2ac5a7bd2fa51c7ddd5ac7921dfefe1daf456115",
+  "orchestrator/prompts/S1.md": "1a2d595b32ab0d83cfd8de0cac6076d99924c56327fac0ef4d32c6b1ab1e0932",
   "orchestrator/prompts/S2.md": "5178f5f138a74286ab76df92ff1d4ad3bc34b2b23cca242160f7acbb86cfbd2e",
   "orchestrator/prompts/S2T.md": "a9b3c8e62c9d555d9d0443dcb944d3084d3d48b7751436a5f4c6bcdf182db2df",
-  "orchestrator/prompts/S3.md": "1ae52c49b236fe3d19466f4cc355fda4d834fb4d04522d95c50b447357de9b0e",
+  "orchestrator/prompts/S3.md": "bc1a798e19dc3f7dadb7a528aadf655728e316624d93354c0579c59647c3f59c",
   "orchestrator/prompts/S4.md": "0e1856c84d90297c1dc50a81c6b500eb134d8ffb88f0a3a92374176f8bdcdac6",
   "orchestrator/prompts/S5.md": "4e51b613b51544ab163fa8820ec086bb367f3b64fab838d8947e4a5414e64913",
   "orchestrator/prompts/S6.md": "d5bbc8406bbb45c37a35d54f64f14412af9ef6e1a0dfee2da75030cc578cb22e",
