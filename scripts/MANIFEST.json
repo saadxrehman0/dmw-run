@@ -1,5 +1,5 @@
 {
- "written": "2026-12-01 05:48 UTC",
+ "written": "2026-12-03 05:15 UTC",
  "files": {
   "scripts/argaam_fetch.py": "16fd047d5d75ee949debdda5d83d053d627e7d1a274ef4b3905381f90f03fa73",
   "scripts/build_cal.py": "c1441a6aefde4ffc70112796751216cf725595940c86f488bfdb947bfefaa8cd",
@@ -52,11 +52,11 @@
   "scripts/export_pdf.ps1": "3879fa1dcc1e8c2a572e5ecda87df3593cb84ace9a2bf0077f40855372352a5f",
   "browser/argaam_news.js": "9d61902c1f2b203fb33357fb251d82e2338d8e706acf5c7a3a6d9fa5bd304ab3",
   "browser/sx_names.js": "f6478c843afbb355b6875e878cc3420dd651fec109093ad4427bfff951aa1fb8",
-  "orchestrator/stages.json": "f115b1c9f37888241d53b13afce6ddb4ea801f971cbd510c850682430cae5f4c",
+  "orchestrator/stages.json": "e53fbe9f201cd664edf4c5c7546a98845246ff3fa11e38e9fef61be2b3d1e044",
   "orchestrator/prompts/S0.md": "261839c130a0a9dbfff3979bcb9751fae28469c98dcf7767d1975179506c1c73",
-  "orchestrator/prompts/S1.md": "9d674731a2942d689bd49b9823a052bcdbcc584ae7a31d9ae04f497ee0694360",
+  "orchestrator/prompts/S1.md": "920895254b942ba78cc6f4586ee4056f4bf8b1778ffd9e0782dfa608cc90b0a7",
   "orchestrator/prompts/S2.md": "0476546970f67fe28a917d5c1c301a397fa852d590ff9a360dc95eadb4bfc041",
-  "orchestrator/prompts/S3.md": "89894fd70a88a8e8e4a2c65e3033adb098d4a98232dd7d9e66023d918a496b6c",
+  "orchestrator/prompts/S3.md": "386edddf217aa76529308a0b6e727227be8be4c6a0bb21912804535ecaa58348",
   "orchestrator/prompts/S4.md": "0e1856c84d90297c1dc50a81c6b500eb134d8ffb88f0a3a92374176f8bdcdac6",
   "orchestrator/prompts/S5.md": "f82c26109552a721a08f44f1386543f1f3c3e905ddd60bdf1a615beb470b6504",
   "orchestrator/prompts/S6.md": "d5bbc8406bbb45c37a35d54f64f14412af9ef6e1a0dfee2da75030cc578cb22e",

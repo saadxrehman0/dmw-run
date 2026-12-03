@@ -19,7 +19,7 @@
   {"id": "S3", "name": "Commentary (read the pick, fill both decks)", "start": "09:00",
    "needs": {"S1": "done", "S2": "done"}, "gate": "pick", "timeout_min": 20,
    "tools": ["Read", "Write", "Glob", "Grep", "Bash(python *)", "Bash(python3 *)", "Bash(py *)",
-             "mcp__claude_ai_Claude_Docs"]},
+             "WebFetch", "WebSearch", "mcp__claude_ai_Claude_Docs"]},
   {"id": "S4", "name": "Results and late news", "start": "10:05", "needs": {"S0": "finished"},
    "repeat": {"at": ["10:05", "10:15"]}, "timeout_min": 9,
    "tools": ["Read", "Write", "Glob", "Grep", "Bash(python *)", "Bash(python3 *)", "Bash(py *)",
