@@ -201,6 +201,46 @@ def test_find_inputs_technicals_spacing(tmp_path, en, ar):
     assert find_inputs.missing(f, "technicals") == []
 
 
+@pytest.mark.parametrize("en,ar", [
+    ("Daily Market Insights -ENG-20261203.pptx", "Daily Market Insights-AR- 20261203.pptx"),
+    ("Daily Market Insights - EN - 20261203.pptx", "daily market insights -ar-20261203.pptx"),
+])
+def test_find_inputs_technicals_new_name(tmp_path, en, ar):
+    # 3 Dec 2026: the team renamed the Technicals decks; both names must match
+    (tmp_path / en).write_text("x")
+    (tmp_path / ar).write_text("x")
+    f = find_inputs.find(str(tmp_path))
+    assert os.path.basename(f["technicals"]["en"]) == en
+    assert os.path.basename(f["technicals"]["ar"]) == ar
+    assert f["unknown"] == []
+
+
+def test_find_inputs_lists_unrecognised_tagged_files(tmp_path):
+    (tmp_path / "Market Outlook -ENG-20261203.pptx").write_text("x")
+    (tmp_path / "DMW Graphs - EN.pptx").write_text("x")
+    (tmp_path / "Mapping.xlsx").write_text("x")
+    f = find_inputs.find(str(tmp_path))
+    assert [os.path.basename(p) for p in f["unknown"]] == ["Market Outlook -ENG-20261203.pptx"]
+    assert any("unrecognised" in n for n in f["notes"])
+
+
+def test_optional_stage_gives_up_when_its_input_never_comes(tmp_path):
+    c = cfg(tmp_path)
+    spec = json.loads(json.dumps(SPEC))
+    s2t = next(x for x in spec["stages"] if x["id"] == "S2T")
+    s2t["ready"] = [sys.executable, "-c", "import sys; sys.exit(1)"]
+    r = run_edition.Runner(ED, c, spec, run_edition.Clock(ED, "10:13"), stub=False, out=lambda *_: None)
+    for sid in ("S0", "S1", "S2", "S3"):
+        r.st["stages"][sid]["status"] = "done"
+    s = r.st["stages"]["S2T"]
+    r._maybe_start(s2t, s, at("10:13"))
+    assert s["status"] == "skipped"
+    texts = [json.load(open(os.path.join(r.run, "outbox", f), encoding="utf-8"))["text"] for f in outbox(r)]
+    assert any("10:12" in t for t in texts) and any("9:40" in t for t in texts)
+    r.st["stages"]["S4"]["status"] = "done"
+    assert r._needs(next(x for x in spec["stages"] if x["id"] == "S5"), at("10:15")) == "go"  # S5 not held
+
+
 # ---------------------------------------------------------------- replay (build step 5)
 
 def _day(root, ymd, published=True):
