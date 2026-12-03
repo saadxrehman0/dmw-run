@@ -13,6 +13,8 @@ Rules (read before acting):
   em-dashes. Compute every figure in code. Never guess a number: an unsourced figure stays TK.
 - Practice mode: write every output under {RUN}/practice/ and nothing into the day folder. Live
   mode: finals go to the day folder only through the open-file guard in deck-safety.md.
+  The Desktop copy (S5 step 5b) is the one exception: it goes to Saad's real Desktop in both
+  modes, never to a stand-in folder (Saad, 3 Dec 2026).
 - Gates and pings go through `{PY} {REPO}/scripts/gates.py` (open, ping). Use `ping --kind alert`
   for anything Saad must know; never stop to ask a question in this session.
 - A conflict (two inputs disagree and no primary source settles it) is a gate:
