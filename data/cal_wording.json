@@ -1,6 +1,9 @@
 {
  "_doc": "House wording for economic calendar rows, keyed by investing.com's English event name without the trailing period (e.g. '(Oct)'). Read by scripts/cal_fetch.py. Sources: the rows the S6 stage wrote in the 24 Nov 2026 replay (calendar.md forms: EN country prefix, AR country first with an en dash), calendar.md's fixed crude rows, and ar_glossary.json for the client-mandated API row. 'nofig': true writes Prior and Estimation as the blank marker (crude rows, user 21 Oct 2026). Add a row here when a new event first appears; the latest final decks decide the wording.",
  "economic": {
+  "S&P Global Services PMI": {"en": "US S&P Global Services PMI", "ar": "الولايات المتحدة – مؤشر مديري المشتريات الخدمي لـ إس أند بي جلوبال"},
+  "ISM Non-Manufacturing PMI": {"en": "US ISM Non-Manufacturing PMI", "ar": "الولايات المتحدة – مؤشر مديري المشتريات غير التصنيعي لمعهد إدارة التوريدات"},
+  "ISM Non-Manufacturing Prices": {"en": "US ISM Non-Manufacturing Prices", "ar": "الولايات المتحدة – مؤشر أسعار قطاع الخدمات لمعهد إدارة التوريدات"},
   "Initial Jobless Claims": {"en": "US Initial Jobless Claims", "ar": "الولايات المتحدة – طلبات إعانة البطالة الأولية"},
   "Core PCE Price Index (MoM)": {"en": "US Core PCE Price Index (MoM)", "ar": "الولايات المتحدة – مؤشر أسعار نفقات الاستهلاك الشخصي الأساسي (على أساس شهري)"},
   "Core PCE Price Index (YoY)": {"en": "US Core PCE Price Index (YoY)", "ar": "الولايات المتحدة – مؤشر أسعار نفقات الاستهلاك الشخصي الأساسي (على أساس سنوي)"},
