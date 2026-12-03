@@ -36,7 +36,7 @@ sys.path.insert(0, HERE)
 import gates  # noqa: E402
 from gates import PKT, _read, _write  # noqa: E402
 
-TERMINAL = ("done", "failed", "blocked")
+TERMINAL = ("done", "failed", "blocked", "skipped")  # skipped: input never came (give_up)
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 DEFAULTS = {
     "runs_root": os.path.join(REPO, "out", "runs"),
@@ -322,9 +322,9 @@ class Runner:
         self._resume()
 
     def rerun(self, ids):
-        """Put these stages, and any failed or blocked stage, back to waiting with fresh attempts."""
+        """Put these stages, and any failed, blocked or skipped stage, back to waiting with fresh attempts."""
         for sid, s in self.st["stages"].items():
-            if sid in ids or s["status"] in ("failed", "blocked"):
+            if sid in ids or s["status"] in ("failed", "blocked", "skipped"):
                 s.update(status="waiting", attempts=0, round=0, next_at=None, note="rerun", exit=None)
                 try:
                     os.remove(self.result_path(sid))
@@ -448,6 +448,10 @@ class Runner:
             late = spec.get("late")
             if late and now >= self.clock.at(late["at"], self.ed):
                 alert_once(self.run, self.st, f"late-{sid}", late["text"], now)
+            give = spec.get("give_up")  # an optional stage stops waiting for its input (S2T, 3 Dec 2026)
+            if give and now >= self.clock.at(give["at"], self.ed):
+                s.update(status="skipped", note=give["text"], ended=gates.now_iso(now))
+                alert_once(self.run, self.st, f"giveup-{sid}", give["text"], now)
             return
         self._launch(spec, s, now)
 

@@ -11,15 +11,20 @@ Exit 0 when everything --need asks for is there, 1 when something is missing (th
   sheets include Face, PPT-ENG and PPT-AR. Two matches: the newest wins and `note` says so.
 - Graphs: `DMW Graphs - EN.pptx` and `DMW Graphs - AR.pptx`.
 - Technicals: `Technicals -ENG-*.pptx` and `Technicals -AR-*.pptx`, any spacing around either dash
-  ("Technicals - AR- 20261201.pptx"), EN or ENG.
+  ("Technicals - AR- 20261201.pptx"), EN or ENG. Since 3 Dec 2026 the team may also name them
+  `Daily Market Insights -ENG-*.pptx` / `Daily Market Insights-AR- *.pptx`; both prefixes match.
+- unknown: any other .pptx or .xlsx whose name carries an EN, ENG or AR tag between dashes. A
+  rename the patterns miss shows up here instead of as "missing" (S0 and S2 alert on it).
 Lock files (`~$...`) and Drive temp files are skipped.
 """
 import argparse, glob, json, os, sys, zipfile
 import re
 
 SHEETS = {"Face", "PPT-ENG", "PPT-AR"}
-TECH_EN = re.compile(r"^Technicals\s*-\s*ENG?\s*-.*\.pptx$", re.I)
-TECH_AR = re.compile(r"^Technicals\s*-\s*AR\s*-.*\.pptx$", re.I)
+TECH_PREFIX = r"^(?:Technicals|Daily\s*Market\s*Insights)"
+TECH_EN = re.compile(TECH_PREFIX + r"\s*-\s*ENG?\s*-.*\.pptx$", re.I)
+TECH_AR = re.compile(TECH_PREFIX + r"\s*-\s*AR\s*-.*\.pptx$", re.I)
+LANG_TAG = re.compile(r"-\s*(?:ENG?|AR)\s*(?:-|\.)", re.I)
 
 
 def sheet_names(path):
@@ -38,7 +43,7 @@ def _files(day, pattern):
 
 
 def find(day):
-    out = {"day": day, "data": None, "graphs": {}, "technicals": {}, "notes": []}
+    out = {"day": day, "data": None, "graphs": {}, "technicals": {}, "unknown": [], "notes": []}
     cands = [p for p in _files(day, "DMW - *.xlsx")
              if os.path.basename(p) != "DMW - Results.xlsx" and "format" not in os.path.basename(p).lower()
              and SHEETS <= sheet_names(p)]
@@ -59,6 +64,15 @@ def find(day):
                    key=os.path.getmtime, reverse=True)
         if t:
             out["technicals"][lang] = t[0]
+    # 3 Dec 2026: the Technicals came as "Daily Market Insights -ENG-20261203.pptx" and the run
+    # reported them missing. List any other language-tagged deck or workbook so a rename is caught.
+    known = {out["data"]} | set(out["graphs"].values()) | set(out["technicals"].values())
+    for p in sorted(_files(day, "*.pptx") + _files(day, "*.xlsx")):
+        if p not in known and LANG_TAG.search(os.path.basename(p)):
+            out["unknown"].append(p)
+    if out["unknown"]:
+        out["notes"].append("unrecognised language-tagged files: "
+                            + ", ".join(os.path.basename(p) for p in out["unknown"]))
     return out
 
 
