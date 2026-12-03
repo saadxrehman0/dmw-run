@@ -32,6 +32,11 @@ RUN = `<runs root>\<YYYY-MM-DD>\` on the runner (practice on Saad's PC:
    Saad did not give. If `inbox\<gate>.json` is already there (the run's default at 9:25 came
    first), tell him the run already went ahead and that the pick can still change in the Doc until
    10:00. Update the card so it shows what happened.
+   The `lede` gate has no card (3 Dec 2026): it is a plain message asking Saad to paste a Reuters
+   first paragraph. When he pastes it (a reply to that message, or his next message that is
+   clearly the story text), write `inbox\lede.json` with `"choice": "words"` and `"text"` = his
+   pasted text exactly, unedited. The relay never fetches or fills the lede itself: reuters.com is
+   not scripted from any browser or IP.
 3. **Watch.** If `run_state.json`'s heartbeat is more than 10 minutes old on an edition day
    between 8:58 and 10:40, or there is no run folder by 9:00, post an alert: the run is down, run
    it by hand (`python scripts\run_edition.py` on the runner).

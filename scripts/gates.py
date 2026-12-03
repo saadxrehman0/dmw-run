@@ -18,10 +18,15 @@ Gate kinds (plan doc, "Approval gates and pings", signed off 25 Nov 2026):
   conflict   two inputs disagree. No default: the deck keeps a TK placeholder until answered,
              and S5 lists it again.
   late_news  unused since 26 Nov 2026 (late items now rank normally, S4); kept for a manual hold.
+  lede       S1 found no Reuters story for the Global bullet (U.S. close clause or Asia lede):
+             asks Saad to paste the story's first paragraph (3 Dec 2026; reuters.com blocks the
+             run's readers). One reminder at 9:15, no default: the clause stays TK until he
+             answers, and S3 or the S4 rounds use his text word for word.
 Pings with no answer: alert (input late, stage failed, run down) and done.
 
 Command line (what a stage session calls; times are PKT clock times):
   python gates.py open  --run RUN --id pick --kind pick --card card.json [--remind 09:18 --deadline 09:25]
+  python gates.py open  --run RUN --id lede --kind lede --text "Reuters lede needed: ..."
   python gates.py ping  --run RUN --kind alert --text "Data file not in at 9:10; S1 goes ahead"
   python gates.py answer --run RUN --id pick --choice go_proposed [--text ...] [--by Saad]
   python gates.py status --run RUN [--id pick]      prints JSON
@@ -34,6 +39,7 @@ KINDS = {
     "pick":      {"remind": "09:18", "deadline": "09:25", "default": {"choice": "go_proposed"}},
     "conflict":  {"remind": None,    "deadline": None,    "default": None},
     "late_news": {"remind": None,    "deadline": "10:15", "default": {"choice": "hold"}},
+    "lede":      {"remind": "09:15", "deadline": None,    "default": None},
 }
 PINGS = ("alert", "done", "info")
 
@@ -194,7 +200,8 @@ def main(argv=None):
     o = sub.add_parser("open")
     o.add_argument("--run", required=True); o.add_argument("--id", required=True)
     o.add_argument("--kind", required=True, choices=list(KINDS))
-    o.add_argument("--card", required=True, help="JSON file: {text, card} as pick_card.py writes")
+    o.add_argument("--card", help="JSON file: {text, card} as pick_card.py writes")
+    o.add_argument("--text", help="message text when the gate has no card (e.g. lede)")
     o.add_argument("--remind"); o.add_argument("--deadline")
     p = sub.add_parser("ping")
     p.add_argument("--run", required=True); p.add_argument("--kind", required=True, choices=PINGS)
@@ -206,7 +213,9 @@ def main(argv=None):
     s.add_argument("--run", required=True); s.add_argument("--id")
     x = ap.parse_args(argv)
     if x.cmd == "open":
-        c = json.load(open(x.card, encoding="utf-8"))
+        if not (x.card or x.text):
+            ap.error("open needs --card or --text")
+        c = json.load(open(x.card, encoding="utf-8")) if x.card else {"text": x.text}
         r = open_gate(x.run, x.id, x.kind, c.get("card"), c["text"], remind=x.remind, deadline=x.deadline)
     elif x.cmd == "ping":
         r = {"queued": ping(x.run, x.kind, x.text)}
